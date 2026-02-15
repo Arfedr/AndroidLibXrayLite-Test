@@ -1,0 +1,57 @@
+{
+  "buildFiles": [
+    "C:\\Users\\artem\\AndroidLibXrayLite-Test\\app\\src\\main\\cpp\\CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "C:\\Users\\artem\\AppData\\Local\\Android\\Sdk\\cmake\\3.22.1\\bin\\ninja.exe",
+      "-C",
+      "C:\\Users\\artem\\AndroidLibXrayLite-Test\\app\\.cxx\\Debug\\6yy5d714\\x86_64",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "C:\\Users\\artem\\AppData\\Local\\Android\\Sdk\\cmake\\3.22.1\\bin\\ninja.exe",
+    "-C",
+    "C:\\Users\\artem\\AndroidLibXrayLite-Test\\app\\.cxx\\Debug\\6yy5d714\\x86_64",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "hev-socks5-tunnel::@6890427a1f51a3e7e1df": {
+      "artifactName": "hev-socks5-tunnel",
+      "abi": "x86_64",
+      "output": "C:\\Users\\artem\\AndroidLibXrayLite-Test\\app\\.cxx\\Debug\\6yy5d714\\x86_64\\libhev-socks5-tunnel.a",
+      "runtimeFiles": []
+    },
+    "yaml::@6890427a1f51a3e7e1df": {
+      "artifactName": "yaml",
+      "abi": "x86_64",
+      "output": "C:\\Users\\artem\\AndroidLibXrayLite-Test\\app\\.cxx\\Debug\\6yy5d714\\x86_64\\libyaml.a",
+      "runtimeFiles": []
+    },
+    "hev-tun-jni::@6890427a1f51a3e7e1df": {
+      "artifactName": "hev-tun-jni",
+      "abi": "x86_64",
+      "output": "C:\\Users\\artem\\AndroidLibXrayLite-Test\\app\\build\\intermediates\\cxx\\Debug\\6yy5d714\\obj\\x86_64\\libhev-tun-jni.so",
+      "runtimeFiles": []
+    },
+    "lwip::@6890427a1f51a3e7e1df": {
+      "artifactName": "lwip",
+      "abi": "x86_64",
+      "output": "C:\\Users\\artem\\AndroidLibXrayLite-Test\\app\\.cxx\\Debug\\6yy5d714\\x86_64\\liblwip.a",
+      "runtimeFiles": []
+    },
+    "hev-socks5-core::@6890427a1f51a3e7e1df": {
+      "artifactName": "hev-socks5-core",
+      "abi": "x86_64",
+      "output": "C:\\Users\\artem\\AndroidLibXrayLite-Test\\app\\.cxx\\Debug\\6yy5d714\\x86_64\\libhev-socks5-core.a",
+      "runtimeFiles": []
+    },
+    "hev-task-system::@6890427a1f51a3e7e1df": {
+      "artifactName": "hev-task-system",
+      "abi": "x86_64",
+      "output": "C:\\Users\\artem\\AndroidLibXrayLite-Test\\app\\.cxx\\Debug\\6yy5d714\\x86_64\\libhev-task-system.a",
+      "runtimeFiles": []
+    }
+  }
+}

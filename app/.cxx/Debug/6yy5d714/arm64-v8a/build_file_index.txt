@@ -1,0 +1,1 @@
+C:\Users\artem\AndroidLibXrayLite-Test\app\src\main\cpp\CMakeLists.txt

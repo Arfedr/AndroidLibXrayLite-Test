@@ -1,0 +1,8 @@
+C:/Users/artem/AndroidLibXrayLite-Test/app/.cxx/Debug/6yy5d714/x86_64/CMakeFiles/yaml.dir
+C:/Users/artem/AndroidLibXrayLite-Test/app/.cxx/Debug/6yy5d714/x86_64/CMakeFiles/lwip.dir
+C:/Users/artem/AndroidLibXrayLite-Test/app/.cxx/Debug/6yy5d714/x86_64/CMakeFiles/hev-task-system.dir
+C:/Users/artem/AndroidLibXrayLite-Test/app/.cxx/Debug/6yy5d714/x86_64/CMakeFiles/hev-socks5-core.dir
+C:/Users/artem/AndroidLibXrayLite-Test/app/.cxx/Debug/6yy5d714/x86_64/CMakeFiles/hev-socks5-tunnel.dir
+C:/Users/artem/AndroidLibXrayLite-Test/app/.cxx/Debug/6yy5d714/x86_64/CMakeFiles/hev-tun-jni.dir
+C:/Users/artem/AndroidLibXrayLite-Test/app/.cxx/Debug/6yy5d714/x86_64/CMakeFiles/edit_cache.dir
+C:/Users/artem/AndroidLibXrayLite-Test/app/.cxx/Debug/6yy5d714/x86_64/CMakeFiles/rebuild_cache.dir

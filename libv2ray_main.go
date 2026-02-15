@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"runtime/debug"
 	"strconv"
 	"strings"
 	"sync"
@@ -31,9 +32,12 @@ import (
 const (
 	coreAsset   = "xray.location.asset"
 	coreCert    = "xray.location.cert"
-	xudpBaseKey = "xray.xudp.basekey"
 	tunFdKey    = "xray.tun.fd"
+	tempDirKey  = "TMPDIR"
 )
+
+// BuildStamp is injected at build time via -ldflags "-X libv2ray.BuildStamp=..."
+var BuildStamp = "dev"
 
 // CoreController represents a controller for managing Xray core instance lifecycle
 type CoreController struct {
@@ -67,16 +71,16 @@ func setEnvVariable(key, value string) {
 // InitCoreEnv initializes environment variables and file system handlers for the core
 // It sets up asset path, certificate path, XUDP base key and customizes the file reader
 // to support Android asset system
-func InitCoreEnv(envPath string, key string) {
+func InitCoreEnv(envPath string, tempDir string) {
 	// Set asset/cert paths
 	if len(envPath) > 0 {
 		setEnvVariable(coreAsset, envPath)
 		setEnvVariable(coreCert, envPath)
 	}
 
-	// Set XUDP encryption key
-	if len(key) > 0 {
-		setEnvVariable(xudpBaseKey, key)
+	// Set temp dir for runtime and xray helper files
+	if len(tempDir) > 0 {
+		setEnvVariable(tempDirKey, tempDir)
 	}
 
 	// Custom file reader with path validation
@@ -111,8 +115,20 @@ func NewCoreController(s CoreCallbackHandler) *CoreController {
 // Thread-safe method that configures and runs the Xray core with the provided configuration
 // Returns immediately if the core is already running
 func (x *CoreController) StartLoop(configContent string, tunFd int32) (err error) {
-	// Set TUN fd key, 0 means do not use TUN
-	setEnvVariable(tunFdKey, strconv.Itoa(int(tunFd)))
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("panic in StartLoop: %v", r)
+			log.Printf("%v\n%s", err, debug.Stack())
+		}
+	}()
+
+	// Keep backward-compatible signature from Java API where the second argument is API level.
+	// Only set TUN fd when explicitly provided as positive and plausible fd value.
+	if tunFd > 2 && tunFd < 65535 {
+		setEnvVariable(tunFdKey, strconv.Itoa(int(tunFd)))
+	} else {
+		_ = os.Unsetenv(tunFdKey)
+	}
 
 	x.coreMutex.Lock()
 	defer x.coreMutex.Unlock()
@@ -128,6 +144,12 @@ func (x *CoreController) StartLoop(configContent string, tunFd int32) (err error
 // StopLoop safely stops the core processing loop and releases resources
 // Thread-safe method that shuts down the core instance and triggers necessary callbacks
 func (x *CoreController) StopLoop() error {
+	defer func() {
+		if r := recover(); r != nil {
+			log.Printf("panic in StopLoop: %v\n%s", r, debug.Stack())
+		}
+	}()
+
 	x.coreMutex.Lock()
 	defer x.coreMutex.Unlock()
 
@@ -142,6 +164,12 @@ func (x *CoreController) StopLoop() error {
 // Returns the accumulated traffic value and resets the counter to zero
 // Returns 0 if the stats manager is not initialized or the counter doesn't exist
 func (x *CoreController) QueryStats(tag string, direct string) int64 {
+	defer func() {
+		if r := recover(); r != nil {
+			log.Printf("panic in QueryStats: %v\n%s", r, debug.Stack())
+		}
+	}()
+
 	if x.statsManager == nil {
 		return 0
 	}
@@ -156,6 +184,12 @@ func (x *CoreController) QueryStats(tag string, direct string) int64 {
 // Uses a 12-second timeout context and returns the round-trip time in milliseconds
 // An error is returned if the connection fails or returns an unexpected status
 func (x *CoreController) MeasureDelay(url string) (int64, error) {
+	defer func() {
+		if r := recover(); r != nil {
+			log.Printf("panic in MeasureDelay: %v\n%s", r, debug.Stack())
+		}
+	}()
+
 	ctx, cancel := context.WithTimeout(context.Background(), 12*time.Second)
 	defer cancel()
 
@@ -164,6 +198,12 @@ func (x *CoreController) MeasureDelay(url string) (int64, error) {
 
 // MeasureOutboundDelay measures the outbound delay for a given configuration and URL
 func MeasureOutboundDelay(ConfigureFileContent string, url string) (int64, error) {
+	defer func() {
+		if r := recover(); r != nil {
+			log.Printf("panic in MeasureOutboundDelay: %v\n%s", r, debug.Stack())
+		}
+	}()
+
 	config, err := coreserial.LoadJSONConfig(strings.NewReader(ConfigureFileContent))
 	if err != nil {
 		return -1, fmt.Errorf("config load error: %w", err)
@@ -196,7 +236,7 @@ func MeasureOutboundDelay(ConfigureFileContent string, url string) (int64, error
 // CheckVersionX returns the library and Xray versions
 func CheckVersionX() string {
 	var version = 34
-	return fmt.Sprintf("Lib v%d, Xray-core v%s", version, core.Version())
+	return fmt.Sprintf("Lib v%d, Xray-core v%s, build=%s", version, core.Version(), BuildStamp)
 }
 
 // doShutdown shuts down the Xray instance and cleans up resources

@@ -1,0 +1,1 @@
+C:\Users\artem\AndroidLibXrayLite-Test\app\src\main\jni\hev-socks5-tunnel\third-part\hev-task-system\src\kern\task\hev-task-execute.S

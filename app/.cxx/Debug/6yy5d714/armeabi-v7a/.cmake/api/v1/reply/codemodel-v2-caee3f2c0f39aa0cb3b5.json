@@ -1,0 +1,105 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Debug-d0094a50bb2071803777.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.6.0"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "hev_tun_jni",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "hev-socks5-core::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-hev-socks5-core-Debug-eb5aaebce01c5c13ff30.json",
+					"name" : "hev-socks5-core",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "hev-socks5-tunnel::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-hev-socks5-tunnel-Debug-a404f20ebcc82f43760c.json",
+					"name" : "hev-socks5-tunnel",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "hev-task-system::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-hev-task-system-Debug-eaf94efebe028f6f8198.json",
+					"name" : "hev-task-system",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "hev-tun-jni::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-hev-tun-jni-Debug-33e210679e2a7952b4f8.json",
+					"name" : "hev-tun-jni",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "lwip::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-lwip-Debug-993fa84dfae7f96e0da2.json",
+					"name" : "lwip",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "yaml::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-yaml-Debug-f61fff0e6820c3177710.json",
+					"name" : "yaml",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "C:/Users/artem/AndroidLibXrayLite-Test/app/.cxx/Debug/6yy5d714/armeabi-v7a",
+		"source" : "C:/Users/artem/AndroidLibXrayLite-Test/app/src/main/cpp"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 3
+	}
+}

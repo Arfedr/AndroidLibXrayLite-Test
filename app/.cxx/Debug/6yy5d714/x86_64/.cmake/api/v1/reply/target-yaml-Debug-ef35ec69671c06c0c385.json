@@ -1,0 +1,192 @@
+{
+	"archive" : {},
+	"artifacts" : 
+	[
+		{
+			"path" : "libyaml.a"
+		}
+	],
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"target_compile_definitions",
+			"target_include_directories"
+		],
+		"files" : 
+		[
+			"CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 13,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 18,
+				"parent" : 0
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 14,
+				"parent" : 0
+			}
+		]
+	},
+	"compileGroups" : 
+	[
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : "-g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -fno-limit-debug-info  -fPIC"
+				},
+				{
+					"fragment" : "-std=gnu11"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"backtrace" : 2,
+					"define" : "YAML_VERSION_MAJOR=0"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "YAML_VERSION_MINOR=2"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "YAML_VERSION_PATCH=5"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "YAML_VERSION_STRING=\"0.2.5\""
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 3,
+					"path" : "C:/Users/artem/AndroidLibXrayLite-Test/app/src/main/cpp/../jni/hev-socks5-tunnel/third-part/yaml/include"
+				},
+				{
+					"backtrace" : 3,
+					"path" : "C:/Users/artem/AndroidLibXrayLite-Test/app/src/main/cpp/../jni/hev-socks5-tunnel/third-part/yaml/src"
+				}
+			],
+			"language" : "C",
+			"languageStandard" : 
+			{
+				"backtraces" : 
+				[
+					1
+				],
+				"standard" : "11"
+			},
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7
+			],
+			"sysroot" : 
+			{
+				"path" : "C:/Users/artem/AppData/Local/Android/Sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/windows-x86_64/sysroot"
+			}
+		}
+	],
+	"id" : "yaml::@6890427a1f51a3e7e1df",
+	"name" : "yaml",
+	"nameOnDisk" : "libyaml.a",
+	"paths" : 
+	{
+		"build" : ".",
+		"source" : "."
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "Source Files",
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Users/artem/AndroidLibXrayLite-Test/app/src/main/jni/hev-socks5-tunnel/third-part/yaml/src/api.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Users/artem/AndroidLibXrayLite-Test/app/src/main/jni/hev-socks5-tunnel/third-part/yaml/src/dumper.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Users/artem/AndroidLibXrayLite-Test/app/src/main/jni/hev-socks5-tunnel/third-part/yaml/src/emitter.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Users/artem/AndroidLibXrayLite-Test/app/src/main/jni/hev-socks5-tunnel/third-part/yaml/src/loader.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Users/artem/AndroidLibXrayLite-Test/app/src/main/jni/hev-socks5-tunnel/third-part/yaml/src/parser.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Users/artem/AndroidLibXrayLite-Test/app/src/main/jni/hev-socks5-tunnel/third-part/yaml/src/reader.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Users/artem/AndroidLibXrayLite-Test/app/src/main/jni/hev-socks5-tunnel/third-part/yaml/src/scanner.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Users/artem/AndroidLibXrayLite-Test/app/src/main/jni/hev-socks5-tunnel/third-part/yaml/src/writer.c",
+			"sourceGroupIndex" : 0
+		}
+	],
+	"type" : "STATIC_LIBRARY"
+}
