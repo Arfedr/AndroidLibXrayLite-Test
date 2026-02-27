@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_glass_card"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Добавить подписку"
+        android:textColor="#F4F8FF"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
+
+        <RadioButton
+            android:id="@+id/rbSubscription"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:checked="true"
+            android:text="Подписка"
+            android:textColor="#EAF2FF" />
+
+        <RadioButton
+            android:id="@+id/rbVless"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="VLESS"
+            android:textColor="#EAF2FF" />
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/sheetInputUrl"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_surface_outline"
+        android:hint="https://example.com/subscription"
+        android:inputType="textUri"
+        android:padding="12dp"
+        android:textColor="#F4F8FF"
+        android:textColorHint="#7E889D" />
+
+    <Button
+        android:id="@+id/btnSheetSubmit"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_button_primary"
+        android:text="Добавить"
+        android:textColor="#101216"
+        android:textStyle="bold" />
+
+</LinearLayout>

@@ -11,6 +11,7 @@ import android.os.Build
 import android.os.IBinder
 import android.os.ParcelFileDescriptor
 import androidx.core.app.NotificationCompat
+import com.example.v2raylitetest.settings.SettingsStore
 import com.znet.hev.HevTunNative
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
@@ -41,12 +42,14 @@ class ZNetVpnService : VpnService() {
     private var lastAppliedSha256: String? = null
 
     private lateinit var configRepository: ConfigRepository
+    private lateinit var settingsStore: SettingsStore
     @Volatile
     private var isForegroundStarted: Boolean = false
 
     override fun onCreate() {
         super.onCreate()
         configRepository = ConfigRepository(this)
+        settingsStore = SettingsStore(this)
         configRepository.ensureDefault()
         logConfigFingerprint("onCreate")
         logI(TAG, "onCreate complete")
@@ -145,14 +148,31 @@ class ZNetVpnService : VpnService() {
         }
 
         try {
+            val settings = settingsStore.read()
+            val mtu = settings.mtu.coerceIn(1280, 1500)
+            val dnsServers = parseDnsServers(settings.dns)
             val builder = Builder()
                 .setSession("Z-NET")
-                .setMtu(1500)
+                .setMtu(mtu)
                 .addAddress("10.0.0.2", 32)
                 .addRoute("0.0.0.0", 0)
-                .addDnsServer("1.1.1.1")
+            runCatching {
+                builder.addAddress("fc00::1", 128)
+                builder.addRoute("::", 0)
+            }.onFailure {
+                logW(TAG, "IPv6 route setup skipped: ${it.message}")
+            }
 
-            builder.addDisallowedApplication(packageName)
+            dnsServers.forEach { dns ->
+                runCatching { builder.addDnsServer(dns) }
+                    .onFailure { logW(TAG, "skip bad dns '$dns': ${it.message}") }
+            }
+            if (dnsServers.isEmpty()) {
+                builder.addDnsServer("1.1.1.1")
+                builder.addDnsServer("8.8.8.8")
+            }
+
+            applyRoutingMode(builder, settings)
 
             val pfd = builder.establish()
             if (pfd == null) {
@@ -308,6 +328,43 @@ class ZNetVpnService : VpnService() {
 
     private fun logE(tag: String, message: String, throwable: Throwable? = null) {
         AppLog.e(tag, message, throwable)
+    }
+
+    private fun parseDnsServers(raw: String): List<String> {
+        val parsed = raw.split(',', ';', ' ', '\n', '\t')
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+        return parsed.ifEmpty { listOf("1.1.1.1", "8.8.8.8") }
+    }
+
+    private fun applyRoutingMode(builder: Builder, settings: SettingsStore.Settings) {
+        val mode = settings.routingMode
+        val selectedPackages = settings.selectedApps
+            .map { it.trim() }
+            .filter { it.isNotEmpty() && it != packageName }
+            .distinct()
+        when (mode) {
+            SettingsStore.ROUTING_MODE_ONLY_SELECTED -> {
+                selectedPackages.forEach { pkg ->
+                    runCatching { builder.addAllowedApplication(pkg) }
+                        .onFailure { logW(TAG, "skip allowed package '$pkg': ${it.message}") }
+                }
+            }
+
+            SettingsStore.ROUTING_MODE_ALL_EXCEPT_SELECTED -> {
+                runCatching { builder.addDisallowedApplication(packageName) }
+                    .onFailure { logW(TAG, "addDisallowedApplication(self) failed: ${it.message}") }
+                selectedPackages.forEach { pkg ->
+                    runCatching { builder.addDisallowedApplication(pkg) }
+                        .onFailure { logW(TAG, "skip disallowed package '$pkg': ${it.message}") }
+                }
+            }
+
+            else -> {
+                runCatching { builder.addDisallowedApplication(packageName) }
+                    .onFailure { logW(TAG, "addDisallowedApplication(self) failed: ${it.message}") }
+            }
+        }
     }
 
     companion object {

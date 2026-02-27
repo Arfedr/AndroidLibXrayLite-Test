@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_Слой_2" data-name="Слой 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18.67 9.72">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #e9e9e9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2px;
+      }
+    </style>
+  </defs>
+  <g id="_Слой_2-2" data-name="Слой 2">
+    <path class="cls-1" d="M1,8.72L7.6,1.74c.47-.5,1.1-.74,1.73-.74s1.26.25,1.73.74l6.6,6.97"/>
+  </g>
+</svg>

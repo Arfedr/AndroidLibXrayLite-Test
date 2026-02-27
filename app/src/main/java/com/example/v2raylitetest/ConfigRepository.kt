@@ -110,12 +110,16 @@ class ConfigRepository(private val context: Context) {
               name: tun0
               mtu: 1500
               ipv4: 10.0.0.2/32
+              ipv6: 'fc00::1'
             socks5:
               address: 127.0.0.1
               port: 10808
               udp: udp
+            dns:
+              - 1.1.1.1
+              - 8.8.8.8
             misc:
-              log-level: debug
+              log-level: info
               log-file: stderr
             ---
         """.trimIndent()

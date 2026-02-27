@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="application-name" content="Z-NET" />
+  <meta name="apple-mobile-web-app-title" content="Z-NET" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0b0b0b" />
+  <title>Z-NET</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="icon" type="image/x-icon" href="./resources/favico/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./resources/favico/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./resources/favico/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="./resources/favico/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./resources/favico/favicon-64x64.png" />
+  <link rel="icon" type="image/png" sizes="128x128" href="./resources/favico/favicon-128x128.png" />
+  <link rel="icon" type="image/png" sizes="256x256" href="./resources/favico/favicon-256x256.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./resources/favico/android-chrome-192x192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./resources/favico/android-chrome-512x512.png" />
+  <link rel="icon" type="image/svg+xml" href="./resources/favico/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./resources/favico/android-chrome-192x192.png" />
+  <link rel="manifest" href="./app-manifest.json" />
+  <link rel="stylesheet" href="./app.css?v=dev" />
+  <script>
+    window.ZVO_TURNSTILE_SITE_KEY = "";
+  </script>
+</head>
+
+<body>
+  <svg class="noise-filter" aria-hidden="true">
+    <filter id="noiseFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.38" numOctaves="1" stitchTiles="stitch" />
+      <feComponentTransfer>
+        <feFuncR type="discrete" tableValues="0 1" />
+        <feFuncG type="discrete" tableValues="0 1" />
+        <feFuncB type="discrete" tableValues="5 5" />
+      </feComponentTransfer>
+    </filter>
+  </svg>
+  <div class="noise-bg" aria-hidden="true"></div>
+
+  <div class="mobile-view">
+    <header class="header">
+      <div class="topbarWrap">
+        <div class="topbar" id="topbar">
+          <a class="brand" href="#connection">
+            <img src="./resources/logo.svg" alt="Z-NET Logo" class="brandLogo" draggable="false">
+          </a>
+          <div class="topbarActions">
+            <button class="upbuy-btn" type="button" data-open-payment>
+              <img src="./resources/premium.svg" alt="" class="upbuy-icon" draggable="false">
+              <span data-days-left>—</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-Panel">
+      <div class="swiperTrack" id="swiperTrack">
+
+
+        <section class="screen screen-profile screen-connection" id="profile" data-screen="profile">
+          <div class="hero panel">
+            <div class="screenSplit screenSplit--connection screenSplit--profile table-view accountGrid">
+              <section class="connectionPanel panel EditPanel profileEditPanel mobileProfileEdit" id="profile-edit">
+                <div class="editSettingWrap">
+                  <div class="EditHeader profileHeader">
+                    <div class="profileAvatar" data-profile-avatar>
+                      <span data-profile-initials>?</span>
+                    </div>
+                    <div class="profileInfo">
+                      <h2 class="profileName" data-profile="login">Загрузка...</h2>
+                      <!-- <div class="profileStatus">
+                    <span class="statusBadge">
+                      <span>Все сервера до <strong data-profile="expires">—</strong></span>
+                    </span>
+                  </div> -->
+                    </div>
+                  </div>
+
+                  <div class="EditActions profileActions">
+                    <button class="EditActionItem" data-action="toggle-edit-form" data-edit-view="settings"
+                      type="button">
+                      <div class="actionIcon">
+                        <span class="svg-icon svg-icon--pencil"></span>
+                      </div>
+                      <div class="actionContent">
+                        <span class="actionTitle">Редактировать данные</span>
+                      </div>
+                      <span class="svg-icon svg-icon--chevron-right actionChevron"></span>
+                    </button>
+
+                    <button class="EditActionItem" data-action="invite-friend" data-edit-view="subscription"
+                      type="button">
+                      <div class="actionIcon">
+                        <span class="svg-icon svg-icon--user-plus"></span>
+                      </div>
+                      <div class="actionContent">
+                        <span class="actionTitle">Пригласить друга</span>
+                      </div>
+                      <span class="svg-icon svg-icon--chevron-right actionChevron"></span>
+                    </button>
+
+                    <button class="EditActionItem" data-action="payment-history" data-edit-view="subscription"
+                      type="button">
+                      <div class="actionIcon">
+                        <span class="svg-icon svg-icon--receipt"></span>
+                      </div>
+                      <div class="actionContent">
+                        <span class="actionTitle">История платежей</span>
+                      </div>
+                      <span class="svg-icon svg-icon--chevron-right actionChevron"></span>
+                    </button>
+
+                    <button class="EditActionItem" data-action="notifications" data-edit-view="news" type="button">
+                      <div class="actionIcon">
+                        <span class="svg-icon svg-icon--bell"></span>
+                      </div>
+                      <div class="actionContent">
+                        <span class="actionTitle">Уведомления</span>
+                      </div>
+                      <span class="svg-icon svg-icon--chevron-right actionChevron"></span>
+                    </button>
+
+                    <button class="EditActionItem" data-action="support" data-edit-view="support" type="button">
+                      <div class="actionIcon">
+                        <span class="svg-icon svg-icon--lifebuoy"></span>
+                      </div>
+                      <div class="actionContent">
+                        <span class="actionTitle">Поддержка</span>
+                      </div>
+                      <span class="svg-icon svg-icon--chevron-right actionChevron"></span>
+                    </button>
+
+                    <button class="EditActionItem" data-action="commutity" data-edit-view="commutity" type="button">
+                      <div class="actionIcon">
+                        <span class="svg-icon svg-icon--telegram"></span>
+                      </div>
+                      <div class="actionContent">
+                        <span class="actionTitle">Наше сообщество</span>
+                      </div>
+                      <span class="svg-icon svg-icon--chevron-right actionChevron"></span>
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel fullEditPanel fullEditPanel--profile" id="profileFullEditPanel"
+                data-full-panel="profile">
+                <div class="fullEditHead">
+                  <h3>Редактирование профиля</h3>
+                  <p class="muted">Выберите пункт слева, чтобы открыть форму редактирования.</p>
+                </div>
+                <div class="fullEditBody">
+                  <article class="fullEditView is-active" data-full-view="profile-default">
+                    <p class="fullEditHint">Выберите действие слева: данные профиля, история, уведомления или поддержка.
+                    </p>
+                  </article>
+
+                  <article class="fullEditView" data-full-view="profile-edit">
+                    <div class="formBody fullFormBody">
+                      <div class="formGroup">
+                        <label class="formLabel">Логин</label>
+                        <div class="inputRow">
+                          <input type="text" class="formInput" data-field="login" placeholder="username" readonly />
+                          <button class="editToggleBtn" data-action="edit" data-target="login" type="button"
+                            aria-label="Редактировать">
+                            <span class="svg-icon svg-icon--pencil"></span>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="formGroup">
+                        <label class="formLabel">Email</label>
+                        <div class="inputRow">
+                          <input type="email" class="formInput" data-field="email" placeholder="your@email.com"
+                            readonly />
+                          <button class="editToggleBtn" data-action="edit" data-target="email" type="button"
+                            aria-label="Редактировать">
+                            <span class="svg-icon svg-icon--pencil"></span>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="formGroup">
+                        <label class="formLabel">Пароль</label>
+                        <div class="inputRow">
+                          <input type="password" class="formInput" data-field="password" placeholder="••••••••"
+                            readonly />
+                          <button class="editToggleBtn" data-action="edit" data-target="password" type="button"
+                            aria-label="Редактировать">
+                            <span class="svg-icon svg-icon--pencil"></span>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="formActions">
+                        <button class="btn btn-primary" data-action="save-profile" type="button">
+                          <span class="svg-icon svg-icon--device-floppy"></span>
+                          Сохранить изменения
+                        </button>
+                        <button class="btn" data-action="cancel-edit" type="button">Отмена</button>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="fullEditView" data-full-view="profile-invite">
+                    <p class="fullEditHint">Реферальная программа будет доступна в этом разделе.</p>
+                  </article>
+
+                  <article class="fullEditView" data-full-view="profile-payments">
+                    <p class="fullEditHint">Здесь будет подробная история оплат и продлений подписки.</p>
+                  </article>
+
+                  <article class="fullEditView" data-full-view="profile-notifications">
+                    <p class="fullEditHint">Тут скоро будет что-то интересное</p>
+                  </article>
+
+                  <article class="fullEditView" data-full-view="profile-support">
+                    <p class="fullEditHint">Для связи с поддержкой используйте официальный бот.</p>
+                    <a class="btn btn-white" href="https://t.me/zvo_net_support_bot" target="_blank"
+                      rel="noopener">Открыть
+                      поддержку</a>
+                  </article>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen screen-connection" id="connection" data-screen="connection">
+          <div class="hero panel">
+            <div class="screenSplit screenSplit--connection table-view accountGrid">
+              <section class="connectionPanel">
+                <div class="accountGrid-bgFrame" aria-hidden="true">
+                  <video class="accountGrid-bg accountGrid-bg--b" muted playsinline>
+                    <source src="./resources/background.mp4" type="video/mp4">
+                  </video>
+                  <video class="accountGrid-bg accountGrid-bg--a" autoplay muted playsinline>
+                    <source src="./resources/background.mp4" type="video/mp4">
+                  </video>
+                </div>
+                <div class="connectBtnWrap">
+                  <section class="profilePanel">
+                    <h2 data-connection-title>
+                      <span data-connection-line1 class="connectionTitle-line connectionTitle-line1">ИНТЕРНЕТ</span>
+                      <span data-connection-line2 class="connectionTitle-line connectionTitle-line2">ДЛЯ ВАС</span>
+                    </h2>
+                    <span class="connectionLiveRegion" data-connection-live role="status" aria-live="assertive"
+                      aria-atomic="true"></span>
+                    <!-- <span class="profileExpires statusBadge">Доступ активен до <span data-profile="expires"
+                        style="color: white; font-weight: 600;">-</span></span> -->
+                  </section>
+                  <button class="connectBtn is-idle" data-connection-btn type="button" aria-label="VPN подключение"
+                    aria-busy="false" aria-pressed="false">
+                    <img src="./resources/power.svg" alt="" class="connectBtn-icon" draggable="false">
+                    <!-- <span class="connectBtn-text">ПОДКЛЮЧИТЬСЯ</span> -->
+                  </button>
+                  <div class="connectionStatsBar" data-connection-stats role="status" aria-live="polite"
+                    aria-hidden="false">
+                    <span class="connectionStatsItem">
+                      <img src="./resources/speed-up.svg" alt="" class="connectionStatsIcon" draggable="false">
+                      <span class="connectionStatsText" data-connection-upload-speed>100 &#1084;&#1073;/&#1089;</span>
+                    </span>
+                    <span class="connectionStatsItem">
+                      <img src="./resources/speed-down.svg" alt="" class="connectionStatsIcon" draggable="false">
+                      <span class="connectionStatsText" data-connection-download-speed>100 &#1084;&#1073;/&#1089;</span>
+                    </span>
+                    <span class="connectionStatsItem connectionStatsItem--ping">
+                      <span class="svg-icon svg-icon--activity connectionStatsSvgIcon" aria-hidden="true"></span>
+                      <span class="connectionStatsText" data-connection-ping>Ping: 1200 ms</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="connectionControls">
+                  <!-- <div class="subscriptionBox kvRow">
+                  <span>"Ручное" подключение</span>
+                  <div class="subscriptionRow">
+                    <code id="subscriptionValue">https://example.com/subscription/demo</code>
+                    <button class="subscriptionCopy" type="button" aria-label="Скопировать ссылку"
+                      data-action="copy_subscription">
+                      <span class="svg-icon svg-icon--copy"></span>
+                    </button>
+                  </div>
+                </div> -->
+
+                  <div class="serverPicker kvRow dropdown" id="serverDropdown" data-server-picker-root
+                    data-server-picker-scope="connection">
+                    <button class="serverPicker-toggle dropdown-toggle" type="button" aria-expanded="false"
+                      aria-haspopup="listbox" aria-controls="serverMenu" aria-label="Выберите сервер"
+                      data-server-picker-toggle>
+                      <span class="serverPicker-current dropdown-current">
+                        <span class="item-icon" id="serverFlag" data-server-picker-flag><img
+                            src="./resources/connection.svg" alt="" class="item-flag" draggable="false"></span>
+                        <span class="serverPicker-current-text">
+                          <span class="serverPicker-current-label dropdown-current-label" id="serverLabel"
+                            data-server-picker-label>Автоматический выбор сервера</span>
+                          <span class="serverPicker-current-sub" id="serverSub" data-server-picker-sub></span>
+                        </span>
+                      </span>
+                      <img src="./resources/dropdown.svg" alt="" class="serverPicker-chevron dropdown-chevron"
+                        draggable="false">
+                    </button>
+                    <button class="serverPicker-backdrop" type="button" tabindex="-1" aria-hidden="true"
+                      data-server-picker-backdrop></button>
+                    <div class="serverPicker-panel" id="serverPickerPanel" aria-hidden="true" data-server-picker-panel>
+                      <div class="serverPicker-listWrap">
+                        <div class="dropdown-menu" role="listbox" id="serverMenu" tabindex="-1" data-server-picker-menu>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel fullEditPanel fullEditPanel--servers" id="connectionFullEditPanel"
+                data-full-panel="connection">
+                <div class="fullEditHead">
+                  <h3>Список серверов</h3>
+                  <p class="muted">Выберите узел для подключения и примените его.</p>
+                </div>
+                <div class="fullEditBody">
+                  <div class="fullServerList" id="serverFullList"></div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen screen-settings screen-connection" id="settings" data-screen="settings">
+          <div class="hero panel">
+            <div class="screenSplit screenSplit--connection screenSplit--settings table-view accountGrid">
+              <section class="connectionPanel panel EditPanel mobileSettingsPanel">
+                <!-- <div class="accountGrid-bgFrame" aria-hidden="true">
+                  <video class="accountGrid-bg accountGrid-bg--b" muted playsinline>
+                    <source src="./resources/background.mp4" type="video/mp4">
+                  </video>
+                  <video class="accountGrid-bg accountGrid-bg--a" autoplay muted playsinline>
+                    <source src="./resources/background.mp4" type="video/mp4">
+                  </video>
+                </div> -->
+                <div class="editSettingWrap">
+                  <div class="EditHeader profileHeader panelHead">
+                    <span class="nav-icon settingsHeaderNavIcon" aria-hidden="true"></span>
+                    <div class="profileInfo">
+                      <h2 class="profileName">Настройки</h2>
+                    </div>
+                  </div>
+                  <div class="EditActions profileActions">
+                    <button class="EditActionItem" data-action="usage-stats" data-edit-view="servers" type="button">
+                      <div class="actionIcon">
+                        <span class="svg-icon svg-icon--route"></span>
+                      </div>
+                      <div class="actionContent">
+                        <span class="actionTitle">Маршрутизация</span>
+                      </div>
+                      <span class="svg-icon svg-icon--chevron-right actionChevron"></span>
+                    </button>
+
+                    <button class="EditActionItem" data-action="interface-settings" data-edit-view="interface"
+                      type="button">
+                      <div class="actionIcon">
+                        <span class="svg-icon svg-icon--palette"></span>
+                      </div>
+                      <div class="actionContent">
+                        <span class="actionTitle">Настройки интерфейса</span>
+                      </div>
+                      <span class="svg-icon svg-icon--chevron-right actionChevron"></span>
+                    </button>
+
+                    <button class="EditActionItem" data-action="" data-edit-view="service" type="button">
+                      <div class="actionIcon">
+                        <span class="svg-icon svg-icon--service"></span>
+                      </div>
+                      <div class="actionContent">
+                        <span class="actionTitle">Служебное</span>
+                      </div>
+                      <span class="svg-icon svg-icon--chevron-right actionChevron"></span>
+                    </button>
+
+                    <button class="EditActionItem" data-action="" data-edit-view="logs" type="button">
+                      <div class="actionIcon">
+                        <span class="svg-icon svg-icon--bug"></span>
+                      </div>
+                      <div class="actionContent">
+                        <span class="actionTitle">Логи подключения</span>
+                      </div>
+                      <span class="svg-icon svg-icon--chevron-right actionChevron"></span>
+                    </button>
+
+                    <button class="EditActionItem" data-action="tech-faq" type="button">
+                      <div class="actionIcon">
+                        <span class="svg-icon svg-icon--book"></span>
+                      </div>
+                      <div class="actionContent">
+                        <span class="actionTitle">База знаний</span>
+                      </div>
+                      <span class="svg-icon svg-icon--chevron-right actionChevron"></span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="connectionControls editActionsPicker">
+                  <!-- <div class="subscriptionBox kvRow">
+                  <span>"Ручное" подключение</span>
+                  <div class="subscriptionRow">
+                    <code id="subscriptionValue">https://example.com/subscription/demo</code>
+                    <button class="subscriptionCopy" type="button" aria-label="Скопировать ссылку"
+                      data-action="copy_subscription">
+                      <span class="svg-icon svg-icon--copy"></span>
+                    </button>
+                  </div>
+                </div> -->
+
+                  <div class="serverPicker editPanelServerPicker kvRow dropdown" id="editPanelServerDropdown"
+                    data-server-picker-root data-server-picker-scope="edit-panel" data-picker-content="settings">
+                    <button class="serverPicker-toggle dropdown-toggle" type="button" aria-expanded="false"
+                      aria-haspopup="dialog" aria-controls="editPanelServerMenu" aria-label="Открыть настройки"
+                      data-server-picker-toggle>
+                      <span class="serverPicker-current dropdown-current">
+                        <span class="item-icon" id="editPanelServerFlag" data-server-picker-flag><img
+                            src="./resources/connection.svg" alt="" class="item-flag" draggable="false"></span>
+                        <span class="serverPicker-current-text">
+                          <span class="serverPicker-current-label dropdown-current-label" id="editPanelServerLabel"
+                            data-server-picker-label>Настройки</span>
+                          <span class="serverPicker-current-sub" id="editPanelServerSub" data-server-picker-sub></span>
+                        </span>
+                      </span>
+                      <img src="./resources/dropdown.svg" alt="" class="serverPicker-chevron dropdown-chevron"
+                        draggable="false">
+                    </button>
+                    <button class="serverPicker-backdrop" type="button" tabindex="-1" aria-hidden="true"
+                      data-server-picker-backdrop></button>
+                    <div class="serverPicker-panel" id="editPanelServerPickerPanel" aria-hidden="true"
+                      data-server-picker-panel>
+                      <div class="serverPicker-listWrap">
+                        <div class="dropdown-menu" id="editPanelServerMenu" data-server-picker-menu>
+                          <div class="settingsPickerPlaceholder">Выберите пункт настроек выше</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel fullEditPanel fullEditPanel--settings" id="settingsFullEditPanel"
+                data-full-panel="settings">
+                <div class="fullEditHead">
+                  <h3>Параметры приложения</h3>
+                  <p class="muted">Выберите раздел слева, чтобы открыть настройки.</p>
+                </div>
+                <div class="fullEditBody">
+                  <article class="fullEditView is-active" data-full-view="settings-default">
+                    <p class="fullEditHint">Основные параметры приложения и персонализация доступны в этой панели.</p>
+                  </article>
+
+                  <article class="fullEditView" data-full-view="settings-usage">
+                    <p class="fullEditHint">Статистика будет отображаться здесь в виде графиков и таблиц.</p>
+                  </article>
+
+                  <article class="fullEditView" data-full-view="settings-interface">
+                    <div class="planGrid">
+                      <label class="planOption" data-settings-item="checkbox-option"
+                        data-settings-value="animations-enabled">
+                        <span class="planMeta">
+                          <span class="planTitle">Анимации</span>
+                          <span class="planNote">Плавные переходы и эффекты в интерфейсе</span>
+                        </span>
+                        <input type="checkbox" checked
+                          data-settings-control="checkbox-switch"
+                          data-settings-action="interface-toggle-animations"
+                          data-interface-setting="animations_enabled" />
+                      </label>
+                      <label class="planOption" data-settings-item="checkbox-option"
+                        data-settings-value="connection-stats-visible">
+                        <span class="planMeta">
+                          <span class="planTitle">Блок скорости и пинга</span>
+                          <span class="planNote">Показывать блок над выбором сервера</span>
+                        </span>
+                        <input type="checkbox" checked data-settings-control="checkbox-switch"
+                          data-settings-action="interface-toggle-connection-stats"
+                          data-interface-setting="connection_stats_visible" />
+                      </label>
+                    </div>
+                  </article>
+
+                  <article class="fullEditView" data-full-view="settings-support">
+                    <p class="fullEditHint">Если нужна помощь с настройками приложения, напишите в поддержку.</p>
+                    <a class="btn btn-white" href="https://t.me/zvo_net_support_bot" target="_blank"
+                      rel="noopener">Открыть
+                      поддержку</a>
+                  </article>
+
+                  <div class="settingsInlineStack" id="settingsInlineStack" aria-hidden="true"></div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- старый screen-settings:
+        <section class="screen screen-settings" id="settings" data-screen="settings">
+          <div class="screenSplit screenSplit--settings">
+            <section class="panel EditPanel mobileSettingsPanel">
+              <div class="EditHeader profileHeader panelHead">
+                <span class="nav-icon settingsHeaderNavIcon" aria-hidden="true"></span>
+                <div class="profileInfo">
+                  <h2 class="profileName">Настройки</h2>
+                </div>
+              </div>
+              <div class="EditActions profileActions">
+                <button class="EditActionItem" data-action="usage-stats" data-edit-view="servers" type="button">
+                  <div class="actionIcon">
+                    <span class="svg-icon svg-icon--chart-bar"></span>
+                  </div>
+                  <div class="actionContent">
+                    <span class="actionTitle">Маршрутизация</span>
+                  </div>
+                  <span class="svg-icon svg-icon--chevron-right actionChevron"></span>
+                </button>
+
+                <button class="EditActionItem" data-action="notifications" data-edit-view="settings" type="button">
+                  <div class="actionIcon">
+                    <span class="svg-icon svg-icon--bell"></span>
+                  </div>
+                  <div class="actionContent">
+                    <span class="actionTitle">Настройки интерфейса</span>
+                  </div>
+                  <span class="svg-icon svg-icon--chevron-right actionChevron"></span>
+                </button>
+
+
+                <button class="EditActionItem" data-action="support" data-edit-view="service" type="button">
+                  <div class="actionIcon">
+                    <span class="svg-icon svg-icon--lifebuoy"></span>
+                  </div>
+                  <div class="actionContent">
+                    <span class="actionTitle">Служебное</span>
+                  </div>
+                  <span class="svg-icon svg-icon--chevron-right actionChevron"></span>
+                </button>
+              </div>
+            </section>
+
+            <section class="panel fullEditPanel fullEditPanel--settings" id="settingsFullEditPanel"
+              data-full-panel="settings">
+              <div class="fullEditHead">
+                <h3>Параметры приложения</h3>
+                <p class="muted">Выберите раздел слева, чтобы открыть настройки.</p>
+              </div>
+              <div class="fullEditBody">
+                <article class="fullEditView is-active" data-full-view="settings-default">
+                  <p class="fullEditHint">Основные параметры приложения и персонализация доступны в этой панели.</p>
+                </article>
+
+                <article class="fullEditView" data-full-view="settings-usage">
+                  <p class="fullEditHint">Статистика будет отображаться здесь в виде графиков и таблиц.</p>
+                </article>
+
+                <article class="fullEditView" data-full-view="settings-notifications">
+                  <div class="fullToggleList">
+                    <label class="fullToggleRow">
+                      <span>Push-уведомления</span>
+                      <input type="checkbox" checked />
+                    </label>
+                    <label class="fullToggleRow">
+                      <span>Напоминание о продлении</span>
+                      <input type="checkbox" checked />
+                    </label>
+                    <label class="fullToggleRow">
+                      <span>Сервисные уведомления</span>
+                      <input type="checkbox" />
+                    </label>
+                  </div>
+                </article>
+
+                <article class="fullEditView" data-full-view="settings-support">
+                  <p class="fullEditHint">Если нужна помощь с настройками приложения, напишите в поддержку.</p>
+                  <a class="btn btn-white" href="https://t.me/zvo_net_support_bot" target="_blank"
+                    rel="noopener">Открыть
+                    поддержку</a>
+                </article>
+
+                <div class="settingsInlineStack" id="settingsInlineStack" aria-hidden="true"></div>
+              </div>
+            </section>
+          </div>
+        </section>
+        -->
+      </div>
+    </main>
+
+    <nav class="navbar" id="cabinetNav" role="tablist" aria-label="Навигация">
+      <button class="navItem" data-nav="profile" type="button" role="tab" aria-controls="profile" aria-selected="false">
+        <span class="nav-icon" aria-hidden="true"></span>
+        <span>ПРОФИЛЬ</span>
+      </button>
+      <button class="navItem" data-nav="connection" type="button" role="tab" aria-controls="connection"
+        aria-selected="false">
+        <span class="nav-icon" aria-hidden="true"></span>
+        <span>ПОДКЛЮЧЕНИЕ</span>
+      </button>
+      <button class="navItem" data-nav="settings" type="button" role="tab" aria-controls="settings"
+        aria-selected="false">
+        <span class="nav-icon" aria-hidden="true"></span>
+        <span>НАСТРОЙКИ</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="fullEditOverlay" id="fullEditOverlay" aria-hidden="true">
+    <div class="fullEditBackdrop" data-action="close-overlay"></div>
+    <div class="fullEditStack" id="fullEditStack"></div>
+  </div>
+
+  <div class="formStatus" id="profileEditStatus" role="status" aria-live="polite"></div>
+
+  <div class="sheet" id="paymentSheet" aria-hidden="true">
+    <div class="sheet-overlay" data-close-payment></div>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="Варианты оплаты">
+      <div class="sheet-header">
+        <h3>Варианты оплаты</h3>
+        <button class="btn btn-icon sheet-close" type="button" data-close-payment aria-label="Закрыть">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="sheet-grid">
+          <div class="sheet-block">
+            <div class="sheet-subtitle">Срок оплаты</div>
+            <div class="planGrid">
+              <label class="planOption">
+                <input type="radio" name="plan" value="1" checked>
+                <span class="planMeta">
+                  <span class="planTitle">1 месяц</span>
+                  <span class="planNote">Чуть подольше</span>
+                </span>
+                <span class="planPrice">150 RUB</span>
+              </label>
+              <label class="planOption">
+                <input type="radio" name="plan" value="3">
+                <span class="planMeta">
+                  <span class="planTitle">3 месяца</span>
+                  <span class="planNote">Выгоднее</span>
+                </span>
+                <span class="planPrice">400 RUB</span>
+              </label>
+              <label class="planOption">
+                <input type="radio" name="plan" value="6">
+                <span class="planMeta">
+                  <span class="planTitle">6 месяцев</span>
+                  <span class="planNote">Максимум экономии</span>
+                </span>
+                <span class="planPrice">750 RUB</span>
+              </label>
+              <label class="planOption">
+                <input type="radio" name="plan" value="12">
+                <span class="planMeta">
+                  <span class="planTitle">12 месяцев</span>
+                  <span class="planNote">Лучший тариф</span>
+                </span>
+                <span class="planPrice">1200 RUB</span>
+              </label>
+            </div>
+          </div>
+          <div class="sheet-block sheet-block-right">
+            <div class="sheet-subtitle">Способ оплаты</div>
+            <div class="payGrid">
+              <label class="payOption">
+                <input type="radio" name="pay" value="yookassa" checked>
+                <span class="payTitle"><svg width="116" height="28" viewBox="0 0 116 28">
+                    <path fill="var(--color-typo-primary)"
+                      d="M59.5605 8.52763H55.7453L53.0455 13.2757H51.6558L51.6115 3H48V21.5583H51.6115L51.6558 16.4647H53.0367L56.6217 21.5583H60.6227L55.9489 14.8082L59.5605 8.52763Z">
+                    </path>
+                    <path fill="var(--color-typo-primary)"
+                      d="M86.8948 14.64C86.1611 14.1648 85.366 13.7922 84.5314 13.5327L83.7347 13.2315L83.519 13.1505C83.0243 12.9649 82.5043 12.7697 82.4866 12.2659C82.482 12.1163 82.5152 11.968 82.5834 11.8348C82.6515 11.7016 82.7522 11.5878 82.8761 11.5041C83.1377 11.3237 83.4441 11.2194 83.7613 11.2029C84.4529 11.1551 85.1384 11.3597 85.691 11.7787L85.7884 11.8407L87.718 9.61726L87.6207 9.53754C87.3804 9.32321 87.1195 9.1333 86.8417 8.9706C86.344 8.68565 85.8027 8.4851 85.2395 8.37708C84.4284 8.20438 83.5899 8.20438 82.7787 8.37708C81.9945 8.48096 81.2504 8.78613 80.6189 9.26292C80.215 9.57917 79.8774 9.97195 79.6253 10.4188C79.3732 10.8657 79.2115 11.3579 79.1495 11.8673C79.0388 12.7866 79.2721 13.7143 79.8045 14.4717C80.5118 15.2554 81.4363 15.8105 82.4601 16.0662L82.6194 16.1193L82.9823 16.2433C84.2924 16.6862 84.6642 16.8634 84.8766 17.1292C84.9754 17.2629 85.031 17.4236 85.0359 17.5898C85.0359 18.2187 84.2658 18.4756 83.7436 18.6351C83.3784 18.7037 83.003 18.6967 82.6407 18.6144C82.2783 18.5321 81.9367 18.3764 81.6369 18.1567C81.1516 17.832 80.7363 17.4133 80.4153 16.9254C80.3618 16.9813 80.1843 17.1588 79.9524 17.3908C79.3012 18.042 78.2205 19.1228 78.2466 19.1489L78.3086 19.2375C79.2726 20.4452 80.6231 21.2836 82.1326 21.6115C82.4775 21.6783 82.8264 21.7226 83.1771 21.7444H83.54C84.7324 21.7694 85.9006 21.4056 86.8683 20.708C87.5228 20.2446 88.025 19.5972 88.3111 18.8477C88.4852 18.3446 88.5469 17.8094 88.4918 17.2798C88.4367 16.7502 88.2663 16.2392 87.9925 15.7827C87.7126 15.3275 87.3383 14.9378 86.8948 14.64Z">
+                    </path>
+                    <path fill="var(--color-typo-primary)"
+                      d="M96.2074 13.5326C97.0392 13.7922 97.8314 14.1647 98.562 14.6399C98.9976 14.9377 99.3655 15.324 99.6419 15.7737C99.9157 16.2302 100.086 16.7413 100.141 17.2708C100.196 17.8004 100.135 18.3356 99.9606 18.8387C99.6744 19.5882 99.1722 20.2357 98.5177 20.699C97.55 21.3967 96.3818 21.7604 95.1894 21.7354H94.8265C94.4758 21.7142 94.1269 21.6698 93.782 21.6026C92.2725 21.2746 90.9221 20.4362 89.958 19.2285L89.8872 19.1399C89.8698 19.1167 90.7236 18.2597 91.3686 17.6122C91.7074 17.2721 91.9888 16.9897 92.0559 16.9165C92.3816 17.4005 92.7961 17.8183 93.2774 18.1478C93.5788 18.3677 93.922 18.5235 94.2858 18.6058C94.6496 18.688 95.0264 18.695 95.393 18.6261C95.9153 18.4667 96.6765 18.2098 96.6765 17.5808C96.6813 17.4145 96.6281 17.2516 96.5261 17.1202C96.3136 16.8545 95.9418 16.6773 94.6229 16.2344L94.26 16.1104L94.1095 16.0572C93.0857 15.8015 92.1612 15.2464 91.454 14.4627C90.9168 13.7076 90.683 12.778 90.7989 11.8583C90.8638 11.349 91.0285 10.8575 91.2837 10.4121C91.5389 9.96668 91.8795 9.57611 92.286 9.26283C92.9191 8.78881 93.6624 8.48395 94.4459 8.37699C95.26 8.20409 96.1014 8.20409 96.9155 8.37699C97.4758 8.48532 98.0142 8.68588 98.5089 8.97051C98.7908 9.13096 99.0549 9.32101 99.2967 9.53744L99.3852 9.61716L97.4555 11.8406L97.367 11.7786C96.8137 11.361 96.1287 11.1566 95.4373 11.2028C95.1201 11.2193 94.8136 11.3236 94.5521 11.504C94.4309 11.5911 94.3318 11.7053 94.2626 11.8376C94.1934 11.9699 94.1562 12.1165 94.1538 12.2658C94.1803 12.7707 94.6937 12.9656 95.1983 13.1517L95.4019 13.2314L96.2074 13.5326Z">
+                    </path>
+                    <path fill="var(--color-typo-primary)" fill-rule="evenodd" clip-rule="evenodd"
+                      d="M71.4216 8.52758V9.80318H71.2623C70.2737 8.81262 68.9346 8.25237 67.5357 8.24411C66.6781 8.22715 65.8266 8.39113 65.0366 8.72539C64.2466 9.05964 63.5357 9.55666 62.9504 10.1841C61.77 11.507 61.137 13.23 61.1801 15.0031C61.1343 16.8059 61.766 18.5603 62.9504 19.9195C63.5218 20.5473 64.2215 21.0447 65.0019 21.3779C65.7824 21.7111 66.6254 21.8723 67.4737 21.8506C68.8743 21.8243 70.2213 21.307 71.28 20.389H71.4216V21.5317H75.1748V8.52758H71.4216ZM71.6075 15.0739C71.6452 16.1219 71.2953 17.1469 70.625 17.9529C70.3036 18.313 69.9071 18.598 69.4635 18.7878C69.0199 18.9777 68.5401 19.0676 68.0579 19.0513C67.5903 19.0592 67.1269 18.9613 66.7024 18.765C66.2778 18.5687 65.903 18.279 65.606 17.9175C64.9435 17.0948 64.6036 16.0586 64.65 15.0031C64.6199 13.9793 64.9664 12.98 65.6237 12.1949C65.9263 11.8389 66.3038 11.5542 66.7293 11.3613C67.1547 11.1683 67.6175 11.0719 68.0845 11.0788C68.5634 11.0639 69.0397 11.1554 69.479 11.3469C69.9183 11.5384 70.3097 11.825 70.625 12.1861C71.2952 12.9956 71.6448 14.0233 71.6075 15.0739Z">
+                    </path>
+                    <path fill="var(--color-typo-primary)" fill-rule="evenodd" clip-rule="evenodd"
+                      d="M112.247 9.8033V8.5277H116V21.5318H112.247V20.3891H112.105C111.047 21.3071 109.7 21.8244 108.299 21.8507C107.451 21.8725 106.608 21.7113 105.827 21.378C105.047 21.0448 104.347 20.5474 103.776 19.9196C102.591 18.5604 101.959 16.806 102.005 15.0032C101.962 13.2301 102.595 11.5071 103.776 10.1842C104.363 9.55742 105.076 9.06093 105.867 8.72677C106.658 8.39262 107.511 8.22824 108.37 8.24423C109.766 8.25481 111.101 8.81488 112.087 9.8033H112.247ZM111.45 17.953C112.124 17.1491 112.475 16.1226 112.433 15.074C112.474 14.0228 112.124 12.9936 111.45 12.1862C111.135 11.8251 110.743 11.5385 110.304 11.347C109.865 11.1556 109.389 11.064 108.91 11.0789C108.443 11.072 107.98 11.1684 107.554 11.3614C107.129 11.5543 106.752 11.839 106.449 12.1951C105.792 12.9802 105.445 13.9794 105.475 15.0032C105.429 16.0587 105.769 17.0949 106.431 17.9176C106.728 18.2791 107.103 18.5688 107.528 18.7651C107.952 18.9614 108.416 19.0593 108.883 19.0515C109.365 19.0677 109.845 18.9778 110.289 18.788C110.732 18.5981 111.129 18.3131 111.45 17.953Z">
+                    </path>
+                    <path fill="#0070F0" fill-rule="evenodd" clip-rule="evenodd"
+                      d="M11.5313 13.9618C11.5521 6.27038 17.8505 0 25.7651 0C33.6028 0 40.0892 6.29114 39.9991 14C39.9991 21.7089 33.6028 28 25.7651 28C17.9403 28 11.5522 21.8178 11.5313 14.0384V24.4557H6.48634L0 4.07593H11.5313V13.9618ZM20.4499 14C20.4499 16.8354 22.8823 19.2279 25.7651 19.2279C28.7381 19.2279 31.0803 16.8354 31.0803 14C31.0803 11.1646 28.648 8.77215 25.7651 8.77215C22.8823 8.77215 20.4499 11.1646 20.4499 14Z">
+                    </path>
+                  </svg></span>
+                <span class="payNote">Карты РФ, СБП, кошельки</span>
+              </label>
+            </div>
+            <p class="sheet-hint">Оплата проходит в защищённом окне провайдера.</p>
+            <a class="btn btn-lime payCta" href="/payment.html" type="button">Оплатить</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet profileEditSheet" id="profileEditSheet" aria-hidden="true">
+    <div class="sheet-overlay" data-close-edit-form></div>
+    <div class="sheet-panel sheet-panel--profile-edit" role="dialog" aria-modal="true"
+      aria-label="Изменение данных профиля">
+      <div class="sheet-header">
+        <h3>Изменить данные</h3>
+        <button class="btn btn-icon sheet-close" type="button" data-close-edit-form aria-label="Закрыть">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="formBody">
+          <div class="formGroup">
+            <label class="formLabel">Email</label>
+            <div class="inputRow">
+              <input type="email" class="formInput" data-field="email" placeholder="your@email.com" readonly />
+              <button class="editToggleBtn" data-action="edit" data-target="email" type="button"
+                aria-label="Редактировать">
+                <span class="svg-icon svg-icon--pencil"></span>
+              </button>
+            </div>
+          </div>
+          <div class="formGroup">
+            <label class="formLabel">Пароль</label>
+            <div class="inputRow">
+              <input type="password" class="formInput" data-field="password" placeholder="••••••••" readonly />
+              <button class="editToggleBtn" data-action="edit" data-target="password" type="button"
+                aria-label="Редактировать">
+                <span class="svg-icon svg-icon--pencil"></span>
+              </button>
+            </div>
+          </div>
+          <div class="formActions">
+            <button class="btn btn-primary" data-action="save-profile" type="button">
+              <span class="svg-icon svg-icon--device-floppy"></span>
+              Сохранить изменения
+            </button>
+            <button class="btn" data-action="cancel-edit" type="button">
+              Отмена
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script id="zvo-data" type="application/json">
+{
+  "subscriptionUrl": "https://example.com/subscription/demo",
+  "subscriptionUrlEncoded": "https%3A%2F%2Fexample.com%2Fsubscription%2Fdemo",
+  "scheme": "v2raytun",
+  "userId": 123456789,
+  "platform": "st",
+  "assetsBaseUrl": ".",
+  "subscriptionId": "debug-subscription",
+  "profile": {
+    "login": "pdf_file_69",
+    "email": "debug@example.com",
+    "status": "active",
+    "expiresAt": "2026-06-01T00:00:00"
+  }
+}
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+
+</html>
