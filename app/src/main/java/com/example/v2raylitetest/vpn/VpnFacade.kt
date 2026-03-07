@@ -30,6 +30,7 @@ import java.security.MessageDigest
 import java.util.UUID
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+import java.util.concurrent.FutureTask
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.max
 
@@ -53,6 +54,7 @@ class VpnFacade(
     private val configRepository = ConfigRepository(appContext)
     private val profileRepository = ProfileRepository(appContext)
     private val settingsStore = SettingsStore(appContext)
+    private val subscriptionPrefs = appContext.getSharedPreferences("subscription_meta", Context.MODE_PRIVATE)
 
     private val coreBaseDir = File(appContext.filesDir, "v2ray").apply { mkdirs() }
     private val coreTmpDir = File(appContext.cacheDir, "v2ray-tmp").apply { mkdirs() }
@@ -156,11 +158,14 @@ class VpnFacade(
     }
 
     fun getProfileJson(): JSONObject {
+        val profileTitle = subscriptionPrefs.getString(KEY_META_PROFILE_TITLE, "").orEmpty().trim()
+        val statusFromMeta = subscriptionPrefs.getString(KEY_META_STATUS, "").orEmpty().trim()
         val profile = selectedProfile()
         return JSONObject().apply {
-            put("login", profile?.name ?: "user")
+            put("login", profileTitle.ifBlank { profile?.name ?: "user" })
             put("email", "")
-            put("status", if (isVpnRunningLike()) "active" else "inactive")
+            // Subscription status must not depend on current VPN connection state.
+            put("status", statusFromMeta.ifBlank { "inactive" })
             put("expiresAt", "")
         }
     }
@@ -173,6 +178,20 @@ class VpnFacade(
                         put("id", p.id)
                         put("title", p.name)
                     }
+                )
+            }
+        }
+    }
+
+    fun getServersForSubscriptionBridgeJson(): JSONArray {
+        return JSONArray().apply {
+            profiles.forEach { p ->
+                val url = p.raw.trim()
+                if (!url.startsWith("vless://", ignoreCase = true)) return@forEach
+                put(
+                    JSONObject()
+                        .put("url", url)
+                        .put("name", p.name)
                 )
             }
         }
@@ -198,6 +217,50 @@ class VpnFacade(
     }
 
     fun importSubscription(url: String): JSONObject = addSubscriptionUrl(url)
+
+    fun importSubscriptionSync(url: String): JSONObject {
+        val source = url.trim()
+        if (source.isBlank()) {
+            return JSONObject().put("ok", false).put("error", "subscription url is blank")
+        }
+        importFromSubscriptionUrl(source)
+        loadProfiles()
+        return JSONObject().put("ok", true).put("source", source).put("count", profiles.size)
+    }
+
+    fun importSubscriptionTextSync(text: String, source: String): JSONObject {
+        val normalizedSource = source.trim().ifBlank { "subscription:inline" }
+        importFromSubscriptionText(text, normalizedSource)
+        loadProfiles()
+        return JSONObject().put("ok", true).put("source", normalizedSource).put("count", profiles.size)
+    }
+
+    fun getSubscriptionMetaJson(): JSONObject {
+        return JSONObject()
+            .put("profileTitle", subscriptionPrefs.getString(KEY_META_PROFILE_TITLE, "").orEmpty())
+            .put("status", subscriptionPrefs.getString(KEY_META_STATUS, "").orEmpty())
+            .put("supportUrl", subscriptionPrefs.getString(KEY_META_SUPPORT_URL, "").orEmpty())
+            .put("announce", subscriptionPrefs.getString(KEY_META_ANNOUNCE, "").orEmpty())
+            .put("announceUrl", subscriptionPrefs.getString(KEY_META_ANNOUNCE_URL, "").orEmpty())
+            .put("profileWebPageUrl", subscriptionPrefs.getString(KEY_META_PROFILE_WEB_PAGE_URL, "").orEmpty())
+            .put("subscriptionUrl", subscriptionPrefs.getString(KEY_META_SUBSCRIPTION_URL, "").orEmpty())
+            .put("lastSyncTs", subscriptionPrefs.getLong(KEY_META_LAST_SYNC_TS, 0L))
+    }
+
+    fun getCurrentSubscriptionUrl(): String {
+        return subscriptionPrefs.getString(KEY_META_SUBSCRIPTION_URL, "").orEmpty().trim()
+    }
+
+    fun refreshSubscriptionIfDue(periodMs: Long = ONE_HOUR_MS): JSONObject {
+        val url = getCurrentSubscriptionUrl()
+        if (url.isBlank()) return JSONObject().put("ok", false).put("reason", "empty_url")
+        val lastSyncTs = subscriptionPrefs.getLong(KEY_META_LAST_SYNC_TS, 0L)
+        val now = System.currentTimeMillis()
+        if (now - lastSyncTs < periodMs) {
+            return JSONObject().put("ok", true).put("skipped", true).put("reason", "not_due")
+        }
+        return importSubscriptionSync(url).put("refreshed", true)
+    }
 
     fun getVpnStatusJson(): JSONObject {
         val raw = ZNetVpnService.currentStateForUi.uppercase()
@@ -659,14 +722,24 @@ class VpnFacade(
 
     private fun importFromSubscriptionUrl(url: String) {
         runCatching {
-            val conn = (URL(url).openConnection() as HttpURLConnection).apply {
-                connectTimeout = 15000
-                readTimeout = 15000
-                requestMethod = "GET"
+            val load: () -> String = {
+                val conn = (URL(url).openConnection() as HttpURLConnection).apply {
+                    connectTimeout = 15000
+                    readTimeout = 15000
+                    requestMethod = "GET"
+                }
+                conn.connect()
+                val text = conn.inputStream.bufferedReader(StandardCharsets.UTF_8).use { it.readText() }
+                conn.disconnect()
+                text
             }
-            conn.connect()
-            val text = conn.inputStream.bufferedReader(StandardCharsets.UTF_8).use { it.readText() }
-            conn.disconnect()
+            val text = if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) {
+                val task = FutureTask(load)
+                executor.execute(task)
+                task.get()
+            } else {
+                load()
+            }
             importFromSubscriptionText(text, url)
         }.onFailure {
             log("subscription load error: ${it.message}", it)
@@ -675,9 +748,12 @@ class VpnFacade(
 
     private fun importFromSubscriptionText(text: String, source: String) {
         var title = ""
-        var count = 0
-
-        val mutable = profileRepository.load()
+        var status = ""
+        var supportUrl = ""
+        var announce = ""
+        var announceUrl = ""
+        var profileWebPageUrl = ""
+        val parsed = mutableListOf<ProfileRepository.Profile>()
 
         text.lineSequence().forEach { line ->
             val v = line.trim()
@@ -686,26 +762,98 @@ class VpnFacade(
                 title = decodeProfileTitle(v.substringAfter(':').trim())
                 return@forEach
             }
+            if (v.startsWith("#status:", true)) {
+                status = v.substringAfter(':').trim()
+                return@forEach
+            }
+            if (v.startsWith("#support-url:", true)) {
+                supportUrl = v.substringAfter(':').trim()
+                return@forEach
+            }
+            if (v.startsWith("#announce:", true)) {
+                announce = v.substringAfter(':').trim()
+                return@forEach
+            }
+            if (v.startsWith("#announce-url:", true)) {
+                announceUrl = v.substringAfter(':').trim()
+                return@forEach
+            }
+            if (v.startsWith("#profile-web-page-url:", true)) {
+                profileWebPageUrl = v.substringAfter(':').trim()
+                return@forEach
+            }
             if (v.startsWith("#")) return@forEach
             if (v.startsWith("vless://", true)) {
-                if (mutable.any { it.raw == v }) return@forEach
-                mutable.add(
+                if (parsed.any { it.raw == v }) return@forEach
+                val parsedName = extractServerDisplayNameFromVless(v)
+                parsed.add(
                     ProfileRepository.Profile(
                         id = UUID.randomUUID().toString(),
-                        name = title.ifBlank { "Profile ${mutable.size + 1}" },
+                        name = parsedName.ifBlank { "Profile ${parsed.size + 1}" },
                         raw = v,
                         group = title,
                         source = source
                     )
                 )
-                count++
             }
         }
 
-        if (count > 0) {
-            profileRepository.save(mutable)
-            loadProfiles()
+        if (parsed.isEmpty()) return
+
+        val mutable = profileRepository.load().toMutableList()
+        val bySource = parsed.map { it.source }.toSet()
+        mutable.removeAll { existing ->
+            bySource.contains(existing.source)
+                || (isSubscriptionSource(existing.source) && isSubscriptionSource(source))
         }
+
+        var fallbackCounter = 1
+        val normalized = parsed.map { item ->
+            if (item.name.isNotBlank() && !item.name.startsWith("Profile ")) {
+                item
+            } else {
+                item.copy(name = title.ifBlank { "Profile ${fallbackCounter++}" })
+            }
+        }
+
+        mutable.addAll(normalized)
+        profileRepository.save(mutable)
+        subscriptionPrefs.edit()
+            .putString(KEY_META_PROFILE_TITLE, title)
+            .putString(KEY_META_STATUS, status)
+            .putString(KEY_META_SUPPORT_URL, supportUrl)
+            .putString(KEY_META_ANNOUNCE, announce)
+            .putString(KEY_META_ANNOUNCE_URL, announceUrl)
+            .putString(KEY_META_PROFILE_WEB_PAGE_URL, profileWebPageUrl)
+            .putString(KEY_META_SUBSCRIPTION_URL, source)
+            .putLong(KEY_META_LAST_SYNC_TS, System.currentTimeMillis())
+            .apply()
+        if (selectedProfileId == null && mutable.isNotEmpty()) {
+            selectedProfileId = mutable.first().id
+            selectedProfilePrefs.edit().putString(KEY_SELECTED_PROFILE_ID, selectedProfileId).apply()
+        }
+    }
+
+    private fun extractServerDisplayNameFromVless(rawUrl: String): String {
+        val fragmentEncoded = rawUrl.substringAfter('#', "").trim()
+        if (fragmentEncoded.isBlank()) return fallbackServerName(rawUrl)
+        val decoded = decodeUrlParam(fragmentEncoded)
+        val withoutFlag = decoded.replace(FLAG_AT_START_REGEX, "").trim()
+        val firstPart = withoutFlag.split('|').firstOrNull().orEmpty().trim()
+        val cleaned = firstPart.replace(ICON_CLEANUP_REGEX, "").trim()
+        return cleaned.ifBlank { fallbackServerName(rawUrl) }
+    }
+
+    private fun fallbackServerName(rawUrl: String): String {
+        val uri = runCatching { Uri.parse(rawUrl) }.getOrNull()
+        val host = uri?.host.orEmpty().trim()
+        val port = uri?.port ?: -1
+        return if (host.isNotBlank() && port > 0) "$host:$port" else "Profile"
+    }
+
+    private fun isSubscriptionSource(source: String): Boolean {
+        val s = source.trim().lowercase()
+        return (s.startsWith("https://") || s.startsWith("http://")) && s.contains("/subscription/")
     }
 
     private fun decodeProfileTitle(value: String): String {
@@ -792,6 +940,17 @@ class VpnFacade(
     companion object {
         private const val TAG = "VpnFacade"
         private const val KEY_SELECTED_PROFILE_ID = "selected_profile_id"
+        private const val KEY_META_PROFILE_TITLE = "profile_title"
+        private const val KEY_META_STATUS = "status"
+        private const val KEY_META_SUPPORT_URL = "support_url"
+        private const val KEY_META_ANNOUNCE = "announce"
+        private const val KEY_META_ANNOUNCE_URL = "announce_url"
+        private const val KEY_META_PROFILE_WEB_PAGE_URL = "profile_web_page_url"
+        private const val KEY_META_SUBSCRIPTION_URL = "subscription_url"
+        private const val KEY_META_LAST_SYNC_TS = "last_sync_ts"
+        private const val ONE_HOUR_MS = 60L * 60L * 1000L
+        private val FLAG_AT_START_REGEX = Regex("^[\\uD83C][\\uDDE6-\\uDDFF][\\uD83C][\\uDDE6-\\uDDFF]\\s*")
+        private val ICON_CLEANUP_REGEX = Regex("[\\uD83C-\\uDBFF\\uDC00-\\uDFFF\\u2600-\\u27BF\\uFE0F\\u200D]")
 
         private val globalActionInFlight = AtomicBoolean(false)
 

@@ -20,6 +20,8 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
 import androidx.webkit.WebViewAssetLoader
 import com.example.v2raylitetest.settings.SettingsStore
 import com.example.v2raylitetest.vpn.VpnFacade
@@ -33,6 +35,7 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
     private lateinit var webView: WebView
     private lateinit var vpnFacade: VpnFacade
     private lateinit var settingsStore: SettingsStore
+    private lateinit var backendApi: BackendApiRepository
     private lateinit var bridge: ZNetWebBridge
     private lateinit var assetLoader: WebViewAssetLoader
     @Volatile private var webAppFallbackUsed = false
@@ -62,6 +65,7 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
         setContentView(R.layout.activity_web_main)
 
         settingsStore = SettingsStore(applicationContext)
+        backendApi = BackendApiRepository(applicationContext)
         runtimeWebRoot = File(filesDir, "web_runtime")
         assetLoader = WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
@@ -83,6 +87,7 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
             context = this,
             vpnFacade = vpnFacade,
             settingsStore = settingsStore,
+            backendApi = backendApi,
             onOpenUrl = { url -> openExternalUrl(url) },
             onToast = { text -> Toast.makeText(this, text, Toast.LENGTH_SHORT).show() },
             onBridgeLog = { level, message ->
@@ -91,12 +96,15 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
                     "w" -> Log.w(TAG_BRIDGE, message)
                     else -> Log.d(TAG_BRIDGE, message)
                 }
-            }
+            },
+            onEmitEvent = { event -> emitEvent(event) }
         )
 
         configureWebView(webView)
         webView.addJavascriptInterface(bridge, "ZNetNative")
+        installBridgeContractAtDocumentStart(webView)
         loadWebApp(webView)
+        handleIncomingIntent(intent)
     }
 
     override fun onDestroy() {
@@ -119,6 +127,12 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
         webView.onPause()
         webView.pauseTimers()
         super.onPause()
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleIncomingIntent(intent)
     }
 
     override fun startVpnForegroundService(configText: String?, remark: String, xraySha: String) {
@@ -236,6 +250,15 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
                         .put("type", "vpn.statusChanged")
                         .put("payload", vpnFacade.getVpnStatusJson())
                 )
+                runCatching {
+                    bridge.request(
+                        JSONObject()
+                            .put("id", "bootstrap_sync")
+                            .put("method", "profile.sync")
+                            .put("params", JSONObject())
+                            .toString()
+                    )
+                }
             }
         }
     }
@@ -268,7 +291,27 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
     }
 
     private fun injectBridgeContract(view: WebView) {
-        val js = """
+        val js = bridgeContractScript()
+        view.evaluateJavascript(js, null)
+    }
+
+    private fun installBridgeContractAtDocumentStart(view: WebView) {
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            return
+        }
+        runCatching {
+            WebViewCompat.addDocumentStartJavaScript(
+                view,
+                bridgeContractScript(),
+                setOf("https://$APP_ASSETS_HOST")
+            )
+        }.onFailure {
+            Log.w(TAG_WEBVIEW, "Failed to install document-start bridge script: ${it.message}")
+        }
+    }
+
+    private fun bridgeContractScript(): String {
+        return """
             (function () {
               if (window.__znetBridgeReady) return;
               function callNative(method, params) {
@@ -285,10 +328,22 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
                 }
                 return Promise.resolve(parsed.data || {});
               }
+              window.ZNetBridge = window.ZNetBridge || {};
+              window.ZNetBridge.call = function (method, params) {
+                return callNative(String(method || ""), params || {});
+              };
               window.ZNET_BRIDGE = window.ZNET_BRIDGE || {};
+              window.ZNET_BRIDGE.call = window.ZNetBridge.call;
               window.ZNET_BRIDGE.vpn = {
                 getStatus: function () { return callNative("vpn.status.get", {}); },
-                connect: function (params) { return callNative("vpn.start", params || {}); },
+                connect: function (params) {
+                  var payload = params || {};
+                  try {
+                    var selected = String(localStorage.getItem("znet_selected_server") || "").trim();
+                    if (selected && !payload.serverUrl) payload.serverUrl = selected;
+                  } catch (e) {}
+                  return callNative("vpn.start", payload);
+                },
                 disconnect: function () { return callNative("vpn.stop", {}); }
               };
               window.ZNET_BRIDGE.apps = {
@@ -316,13 +371,16 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
               window.__znetBridgeReady = true;
             })();
         """.trimIndent()
-        view.evaluateJavascript(js, null)
     }
 
     private fun handleNavigation(uri: Uri): Boolean {
         val url = uri.toString()
         val isAppAssetsHost = uri.host.equals(APP_ASSETS_HOST, ignoreCase = true)
         return when {
+            (isAppAssetsHost && uri.path.equals("/payment.html", ignoreCase = true)) -> {
+                handlePaymentPageOpen(uri)
+                true
+            }
             url.startsWith(ASSET_PREFIX) -> false
             isAppAssetsHost -> false
             url.startsWith(runtimeWebRoot.toURI().toString()) -> false
@@ -345,7 +403,7 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
                 marker.parentFile?.mkdirs()
                 marker.writeText(apkStamp, Charsets.UTF_8)
             }
-            val appFile = File(runtimeWebRoot, "app.html")
+            val appFile = File(runtimeWebRoot, "ui-app/app_live.html")
             if (!appFile.exists()) return null
             appFile.toURI().toString()
         }.onFailure {
@@ -445,8 +503,61 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
         private const val ASSET_PREFIX = "file:///android_asset/"
         private const val APP_ASSETS_HOST = "appassets.androidplatform.net"
         private const val ASSET_WEB_BASE_URL = "file:///android_asset/web/"
-        private const val WEB_APP_URL_BASE = "https://appassets.androidplatform.net/assets/web/app.html"
+        private const val WEB_APP_URL_BASE = "https://appassets.androidplatform.net/assets/web/ui-app/app_live.html"
         private const val WEB_APP_URL = WEB_APP_URL_BASE + "?v=8"
         private const val ERROR_CODE_FILE_NOT_FOUND = -14
+    }
+
+    private fun handleIncomingIntent(incoming: Intent?) {
+        val data = incoming?.data ?: return
+        if (!data.scheme.equals("znet", ignoreCase = true)) return
+        val host = data.host.orEmpty().lowercase()
+        val path = data.path.orEmpty().lowercase()
+        if (host == "payment" || path.contains("payment")) {
+            emitEvent(
+                JSONObject()
+                .put("type", "paymentSuccess")
+                .put("payload", JSONObject().put("url", data.toString()))
+            )
+            webView.postDelayed({
+                bridge.request(
+                    JSONObject()
+                        .put("id", "deeplink_refresh")
+                        .put("method", "profile.sync")
+                        .put("params", JSONObject())
+                        .toString()
+                )
+            }, 2_000)
+        } else {
+            emitEvent(
+                JSONObject()
+                    .put("type", "app.deepLink")
+                    .put("payload", JSONObject().put("url", data.toString()))
+            )
+        }
+    }
+
+    private fun handlePaymentPageOpen(uri: Uri) {
+        val plan = uri.getQueryParameter("period")
+            ?: uri.getQueryParameter("plan")
+            ?: "1"
+        val source = uri.getQueryParameter("source") ?: "payment-page"
+        val response = backendApi.createPaymentOrNull(
+            plan = plan,
+            returnUrl = "znet://payment/success?plan=$plan",
+            source = source
+        )
+        val paymentUrl = listOf(
+            response?.optString("paymentUrl"),
+            response?.optString("url"),
+            response?.optString("redirectUrl"),
+            response?.optString("payUrl"),
+            response?.optJSONObject("data")?.optString("url"),
+        ).firstOrNull { !it.isNullOrBlank() }.orEmpty()
+        if (paymentUrl.isBlank()) {
+            Toast.makeText(this, "Payment URL is unavailable", Toast.LENGTH_SHORT).show()
+            return
+        }
+        openExternalUrl(paymentUrl)
     }
 }

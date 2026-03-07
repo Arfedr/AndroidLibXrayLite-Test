@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Z-NET</string>
+    <string name="quick_tile_label">Z-NET VPN</string>
 </resources>

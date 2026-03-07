@@ -16,6 +16,7 @@ class SettingsStore(context: Context) {
         val routingRules: List<String> = emptyList(),
         val selectedApps: List<String> = emptyList(),
         val mtu: Int = 1500,
+        val animationsEnabled: Boolean = true,
     )
 
     fun read(): Settings {
@@ -55,6 +56,7 @@ class SettingsStore(context: Context) {
             routingRules = rules,
             selectedApps = selectedApps,
             mtu = effectiveMtu,
+            animationsEnabled = prefs.getBoolean(KEY_ANIMATIONS_ENABLED, true),
         )
     }
 
@@ -129,6 +131,12 @@ class SettingsStore(context: Context) {
         } else {
             current.selectedApps
         }
+        val nextAnimationsEnabled = when {
+            partial.has(KEY_ANIMATIONS_ENABLED) -> partial.optBoolean(KEY_ANIMATIONS_ENABLED, current.animationsEnabled)
+            partial.has(KEY_DISABLE_ANIMATIONS) -> !partial.optBoolean(KEY_DISABLE_ANIMATIONS, !current.animationsEnabled)
+            partial.has(KEY_INTERFACE_DISABLE_ANIMATIONS) -> !partial.optBoolean(KEY_INTERFACE_DISABLE_ANIMATIONS, !current.animationsEnabled)
+            else -> current.animationsEnabled
+        }
         val next = Settings(
             dns = nextDns,
             socksPort = nextSocksPort,
@@ -137,6 +145,7 @@ class SettingsStore(context: Context) {
             routingRules = nextRoutingRules,
             selectedApps = nextSelectedApps,
             mtu = nextMtu,
+            animationsEnabled = nextAnimationsEnabled,
         )
 
         val rulesArray = JSONArray()
@@ -152,6 +161,7 @@ class SettingsStore(context: Context) {
             .putString(KEY_ROUTING_RULES, rulesArray.toString())
             .putString(KEY_SELECTED_APPS, selectedAppsArray.toString())
             .putInt(KEY_MTU, next.mtu.coerceIn(576, 1500))
+            .putBoolean(KEY_ANIMATIONS_ENABLED, next.animationsEnabled)
             .putBoolean(KEY_MTU_USER_SET, partial.has(KEY_MTU) || prefs.getBoolean(KEY_MTU_USER_SET, false))
             .apply()
 
@@ -173,6 +183,9 @@ class SettingsStore(context: Context) {
             put(KEY_DOMAINS, JSONArray(settings.routingRules))
             put(KEY_SELECTED_APPS, JSONArray(settings.selectedApps))
             put(KEY_APPS, JSONArray(settings.selectedApps))
+            put(KEY_ANIMATIONS_ENABLED, settings.animationsEnabled)
+            put(KEY_DISABLE_ANIMATIONS, !settings.animationsEnabled)
+            put(KEY_INTERFACE_DISABLE_ANIMATIONS, !settings.animationsEnabled)
             put(
                 "routing",
                 JSONObject()
@@ -221,6 +234,9 @@ class SettingsStore(context: Context) {
         const val KEY_APPS = "apps"
         const val KEY_MTU = "mtu"
         const val KEY_MTU_USER_SET = "mtuUserSet"
+        const val KEY_ANIMATIONS_ENABLED = "animationsEnabled"
+        const val KEY_DISABLE_ANIMATIONS = "disableAnimations"
+        const val KEY_INTERFACE_DISABLE_ANIMATIONS = "interface_disable_animations"
 
         const val ROUTING_MODE_ALL_VPN = "all_vpn"
         const val ROUTING_MODE_ONLY_SELECTED = "only_selected"

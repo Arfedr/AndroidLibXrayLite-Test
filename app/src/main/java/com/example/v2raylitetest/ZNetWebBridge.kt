@@ -8,15 +8,19 @@ import com.example.v2raylitetest.settings.SettingsStore
 import com.example.v2raylitetest.vpn.VpnFacade
 import org.json.JSONArray
 import org.json.JSONObject
+import java.net.URLEncoder
+import java.nio.charset.StandardCharsets
 import java.util.UUID
 
 class ZNetWebBridge(
     private val context: Context,
     private val vpnFacade: VpnFacade,
     private val settingsStore: SettingsStore,
+    private val backendApi: BackendApiRepository,
     private val onOpenUrl: (String) -> Boolean,
     private val onToast: (String) -> Unit,
     private val onBridgeLog: (level: String, message: String) -> Unit,
+    private val onEmitEvent: (JSONObject) -> Unit,
 ) {
 
     @JavascriptInterface
@@ -47,7 +51,6 @@ class ZNetWebBridge(
             when (method) {
                 "app.ping" -> ok(id, method, JSONObject().put("pong", true).put("platform", "android"))
                 "profile.get" -> ok(id, method, vpnFacade.getProfileJson())
-                "subscription.get" -> ok(id, method, JSONObject().put("items", JSONArray()))
                 "apps.list" -> ok(
                     id,
                     method,
@@ -79,9 +82,63 @@ class ZNetWebBridge(
                 "vpn.start", "service.start" -> ok(id, method, vpnFacade.startVpn(params))
                 "vpn.stop", "service.stop" -> ok(id, method, vpnFacade.stopVpn())
                 "service.config.get" -> ok(id, method, settingsStore.toJson())
+                "vpn.settings.get" -> ok(id, method, settingsStore.toJson())
                 "service.config.set" -> {
                     val body = params.optJSONObject("config") ?: params
                     ok(id, method, vpnFacade.setSettings(body))
+                }
+                "vpn.settings.set" -> {
+                    val body = params.optJSONObject("settings") ?: params
+                    val updated = vpnFacade.setSettings(body)
+                    onEmitEvent(
+                        JSONObject()
+                            .put("type", "settingsChanged")
+                            .put("payload", JSONObject().put("settings", updated))
+                    )
+                    ok(id, method, updated)
+                }
+                "device.operator.get" -> {
+                    val info = DeviceOperatorResolver.resolve(context)
+                    ok(
+                        id,
+                        method,
+                        JSONObject()
+                            .put("operatorName", info.rawName)
+                            .put("operatorCode", info.normalizedCode)
+                    )
+                }
+                "subscription.get", "profile.sync" -> {
+                    val payload = loadSubscriptionPayload()
+                    if (method == "profile.sync") {
+                        onEmitEvent(
+                            JSONObject()
+                                .put("type", "subscriptionUpdated")
+                                .put("payload", payload)
+                        )
+                    }
+                    ok(id, method, payload)
+                }
+                "payment.create" -> {
+                    val plan = params.optString("plan").ifBlank { params.optString("period").ifBlank { "1" } }
+                    val source = params.optString("source").ifBlank { "app" }
+                    val returnUrl = params.optString("returnUrl").ifBlank { "znet://payment/success" }
+                    val response = backendApi.createPaymentOrNull(plan = plan, returnUrl = returnUrl, source = source)
+                    val paymentUrl = pickFirstString(
+                        response?.optString("paymentUrl"),
+                        response?.optString("url"),
+                        response?.optString("redirectUrl"),
+                        response?.optString("payUrl"),
+                        response?.optJSONObject("data")?.optString("url"),
+                    )
+                    val opened = if (paymentUrl.isNotBlank()) onOpenUrl(paymentUrl) else false
+                    ok(
+                        id,
+                        method,
+                        JSONObject()
+                            .put("paymentUrl", paymentUrl)
+                            .put("opened", opened)
+                            .put("plan", plan)
+                    )
                 }
                 "service.routing.get" -> {
                     val s = settingsStore.read()
@@ -114,6 +171,129 @@ class ZNetWebBridge(
             onBridgeLog("e", "request($method) failed: ${throwable.message}")
             error(id, method, "INTERNAL_ERROR", throwable.message ?: "Internal error")
         }
+    }
+
+    private fun loadSubscriptionPayload(): JSONObject {
+        val operator = DeviceOperatorResolver.resolve(context)
+        val profile = vpnFacade.getProfileJson()
+        val remote = backendApi.fetchBootstrapOrNull(operator.rawName)
+            ?: backendApi.fetchProfileOrNull()
+
+        val subscriptionUrl = pickFirstString(
+            remote?.optString("subscriptionUrl"),
+            remote?.optString("subscription_url"),
+            remote?.optString("subscriptionLink"),
+            remote?.optString("subscription_link"),
+            remote?.optString("link"),
+            remote?.optJSONObject("data")?.optString("subscriptionUrl"),
+            remote?.optJSONObject("data")?.optString("subscription_url"),
+            remote?.optJSONObject("data")?.optString("subscriptionLink"),
+            remote?.optJSONObject("data")?.optString("subscription_link"),
+            remote?.optJSONObject("payload")?.optString("subscriptionUrl"),
+            remote?.optJSONObject("payload")?.optString("subscription_url"),
+            remote?.optJSONObject("payload")?.optString("subscriptionLink"),
+            remote?.optJSONObject("payload")?.optString("subscription_link"),
+            remote?.optJSONObject("profile")?.optString("subscriptionUrl"),
+            remote?.optJSONObject("profile")?.optString("subscription_link"),
+            remote?.optJSONObject("data")?.optJSONObject("profile")?.optString("subscriptionUrl"),
+            remote?.optJSONObject("data")?.optJSONObject("profile")?.optString("subscription_link"),
+        )
+        val subscriptionText = pickFirstString(
+            remote?.optString("subscriptionText"),
+            remote?.optString("subscription_text"),
+            remote?.optJSONObject("data")?.optString("subscriptionText"),
+            remote?.optJSONObject("data")?.optString("subscription_text"),
+            remote?.optJSONObject("payload")?.optString("subscriptionText"),
+            remote?.optJSONObject("payload")?.optString("subscription_text"),
+        )
+
+        if (subscriptionUrl.isNotBlank()) {
+            val currentUrl = vpnFacade.getCurrentSubscriptionUrl()
+            if (currentUrl != subscriptionUrl) {
+                vpnFacade.importSubscriptionSync(subscriptionUrl)
+            } else {
+                vpnFacade.refreshSubscriptionIfDue()
+            }
+        } else if (subscriptionText.contains("vless://", ignoreCase = true)) {
+            vpnFacade.importSubscriptionTextSync(subscriptionText, "subscription:inline")
+        }
+
+        val meta = vpnFacade.getSubscriptionMetaJson()
+        val cachedUserLogin = backendApi.getCachedUserLogin()
+
+        val profileData = pickProfileObject(remote)
+            ?: profile
+        if (profileData.optString("login").isBlank()) {
+            profileData.put("login", pickFirstString(cachedUserLogin, meta.optString("profileTitle"), "user"))
+        }
+        if (profileData.optString("status").isBlank()) {
+            profileData.put("status", meta.optString("status"))
+        }
+
+        val status = pickFirstString(
+            remote?.optString("status"),
+            remote?.optJSONObject("data")?.optString("status"),
+            remote?.optJSONObject("payload")?.optString("status"),
+            profileData.optString("status"),
+            profile.optString("status"),
+        )
+        val premium = BackendApiRepository.isPremiumStatus(status)
+        val importedServers = vpnFacade.getServersForSubscriptionBridgeJson()
+        val servers = extractServers(remote).takeIf { it.length() > 0 } ?: importedServers
+        val effectiveSubscriptionUrl = pickFirstString(subscriptionUrl, meta.optString("subscriptionUrl"))
+        val subscriptionUrlEncoded = if (effectiveSubscriptionUrl.isBlank()) {
+            ""
+        } else {
+            URLEncoder.encode(effectiveSubscriptionUrl, StandardCharsets.UTF_8.name())
+        }
+
+        return JSONObject()
+            .put("ok", true)
+            .put("profile", profileData)
+            .put("status", status)
+            .put("operatorName", operator.rawName)
+            .put("operatorCode", operator.normalizedCode)
+            .put("servers", servers)
+            .put("subscriptionUrl", effectiveSubscriptionUrl)
+            .put("subscriptionUrlEncoded", subscriptionUrlEncoded)
+            .put("supportUrl", meta.optString("supportUrl"))
+            .put("announce", meta.optString("announce"))
+            .put("announceUrl", meta.optString("announceUrl"))
+            .put("profileWebPageUrl", meta.optString("profileWebPageUrl"))
+            .put(
+                "subscription",
+                JSONObject()
+                    .put("mode", if (premium) "paid" else "free")
+                    .put("status", status)
+            )
+    }
+
+    private fun extractServers(root: JSONObject?): JSONArray {
+        if (root == null) return JSONArray()
+        return when {
+            root.optJSONArray("servers") != null -> root.optJSONArray("servers") ?: JSONArray()
+            root.optJSONObject("data")?.optJSONArray("servers") != null -> root.optJSONObject("data")?.optJSONArray("servers") ?: JSONArray()
+            root.optJSONObject("payload")?.optJSONArray("servers") != null -> root.optJSONObject("payload")?.optJSONArray("servers") ?: JSONArray()
+            else -> JSONArray()
+        }
+    }
+
+    private fun pickProfileObject(root: JSONObject?): JSONObject? {
+        if (root == null) return null
+        return when {
+            root.optJSONObject("profile") != null -> root.optJSONObject("profile")
+            root.optJSONObject("data")?.optJSONObject("profile") != null -> root.optJSONObject("data")?.optJSONObject("profile")
+            root.optJSONObject("payload")?.optJSONObject("profile") != null -> root.optJSONObject("payload")?.optJSONObject("profile")
+            else -> null
+        }
+    }
+
+    private fun pickFirstString(vararg values: String?): String {
+        values.forEach { raw ->
+            val v = raw.orEmpty().trim()
+            if (v.isNotBlank()) return v
+        }
+        return ""
     }
 
     private fun ok(id: String, method: String, data: JSONObject): String {
@@ -154,6 +334,8 @@ class ZNetWebBridge(
             "service.stop",
             "service.config.get",
             "service.config.set",
+            "vpn.settings.get",
+            "vpn.settings.set",
             "service.routing.get",
             "service.routing.set",
             "service.apps.list",
@@ -161,6 +343,10 @@ class ZNetWebBridge(
             "service.traffic.get",
             "service.timeout.get",
             "service.timeout.set",
+            "device.operator.get",
+            "subscription.get",
+            "profile.sync",
+            "payment.create",
         )
     }
 }

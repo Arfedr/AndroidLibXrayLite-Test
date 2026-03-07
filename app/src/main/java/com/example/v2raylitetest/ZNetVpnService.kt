@@ -3,6 +3,7 @@ package com.example.v2raylitetest
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
@@ -10,6 +11,7 @@ import android.net.VpnService
 import android.os.Build
 import android.os.IBinder
 import android.os.ParcelFileDescriptor
+import android.service.quicksettings.TileService
 import androidx.core.app.NotificationCompat
 import com.example.v2raylitetest.settings.SettingsStore
 import com.znet.hev.HevTunNative
@@ -316,6 +318,14 @@ class ZNetVpnService : VpnService() {
         state = newState
         logI(TAG, "STATE $old -> $newState ($reason)")
         currentStateForUi = newState.name
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            runCatching {
+                TileService.requestListeningState(
+                    this,
+                    ComponentName(this, VpnQuickTileService::class.java)
+                )
+            }
+        }
     }
 
     private fun logI(tag: String, message: String) {

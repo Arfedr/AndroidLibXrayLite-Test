@@ -1,0 +1,9 @@
+[
+  {
+    "id": "import-test-1",
+    "name": "Import Test DE",
+    "raw": "vless://32b95843-666e-43ad-9e15-829d5759a8d7@84.201.169.216:443?type=tcp&security=reality&encryption=none&pbk=J5ITJbg5FQFembAfkogKHHQB6DigsFXQxK7xu-QMWUs&fp=qq&sni=sun6-22.userapi.com&sid=a20d3ed244c76426&flow=xtls-rprx-vision#%F0%9F%87%A9%F0%9F%87%AA%20Germany%20%7C%20MTS",
+    "group": "",
+    "source": "adb-import-test"
+  }
+]
