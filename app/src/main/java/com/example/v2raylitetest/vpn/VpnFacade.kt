@@ -71,6 +71,7 @@ class VpnFacade(
     @Volatile private var lastTrafficTsMs: Long = SystemClock.elapsedRealtime()
     @Volatile private var lastPingMs: Long = -1L
     @Volatile private var lastPingProbeTsMs: Long = 0L
+    @Volatile private var lastPingSuccessTsMs: Long = 0L
 
     init {
         configRepository.ensureDefault()
@@ -291,6 +292,19 @@ class VpnFacade(
     }
 
     fun getTrafficStatsJson(): JSONObject {
+        if (!isVpnRunningLike()) {
+            lastTrafficRxBytes = TrafficStats.getTotalRxBytes().coerceAtLeast(0L)
+            lastTrafficTxBytes = TrafficStats.getTotalTxBytes().coerceAtLeast(0L)
+            lastTrafficTsMs = SystemClock.elapsedRealtime()
+            lastPingMs = -1L
+            lastPingSuccessTsMs = 0L
+            return JSONObject()
+                .put("downloadBps", 0)
+                .put("uploadBps", 0)
+                .put("downloadMbps", 0.0)
+                .put("uploadMbps", 0.0)
+                .put("pingMs", JSONObject.NULL)
+        }
         val nowMs = SystemClock.elapsedRealtime()
         val rxNow = TrafficStats.getTotalRxBytes().coerceAtLeast(0L)
         val txNow = TrafficStats.getTotalTxBytes().coerceAtLeast(0L)
@@ -307,7 +321,13 @@ class VpnFacade(
         lastTrafficTsMs = nowMs
 
         if (nowMs - lastPingProbeTsMs >= 5000L) {
-            lastPingMs = probePingMs()
+            val probedPing = probePingMs()
+            if (probedPing > 0L) {
+                lastPingMs = probedPing
+                lastPingSuccessTsMs = nowMs
+            } else if (nowMs - lastPingSuccessTsMs > 30_000L) {
+                lastPingMs = -1L
+            }
             lastPingProbeTsMs = nowMs
         }
 
@@ -402,7 +422,8 @@ class VpnFacade(
 
             configRepository.writeAtomic(hevYaml)
             pendingHevYaml = hevYaml
-            currentRemark = selectedProfile()?.name ?: resolved.remark.ifBlank { "-" }
+            // Notification/UI must reflect the actually started config, not stale selectedProfile().
+            currentRemark = resolved.remark.ifBlank { selectedProfile()?.name ?: "-" }
             currentXraySha = xrayFp.sha256
 
             if (!ensureCoreInitialized()) return

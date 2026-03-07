@@ -1,0 +1,57 @@
+--------- beginning of system
+03-07 23:16:43.191 I/NotificationService( 2087): pag com.google.android.webview dosen't have notification permission
+03-07 23:16:46.747 I/NotificationService( 2087): pag com.hihonor.brain dosen't have notification permission
+--------- beginning of main
+03-07 23:16:51.453 I/NotificationManager( 8601): org.telegram.messenger: cancel(2)
+03-07 23:16:51.541 I/NotificationService( 2087): enqueueNotificationInternal: pkg=org.telegram.messenger id=623616306 notification=Notification(channel=*** shortcut=ndid_-3671350989 contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff11acfa category=msg sortKey=9223370263940165807 actions=2 vis=PRIVATE locusId=LocusId[16_chars])
+03-07 23:16:51.541 I/NotificationService( 2087): enqueueNotificationInternal Channel Info : pkg=org.telegram.messenger id=623616306 importance =4
+03-07 23:16:51.759 I/NotificationService( 2087): buzzBeepBlinkLocked hasValidSound=true,hasValidVibrate=true,vibration=Composed{segments=[Step{amplitude=0.0, frequencyHz=0.0, duration=0}, Step{amplitude=-1.0, frequencyHz=0.0, duration=350}, Step{amplitude=0.0, frequencyHz=0.0, duration=250}, Step{amplitude=-1.0, frequencyHz=0.0, duration=350}], repeat=-1},key=0|org.telegram.messenger|623616306|null|10174
+03-07 23:16:51.764 I/NotificationService( 2087): Playing sound content://settings/system/notification_sound with attributes AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+03-07 23:16:54.700 I/ZNetVpnService(23359): CONFIG onCreate path=/data/user/0/com.example.v2raylitetest/files/hev_tun.yaml size=230 mtime=1772914397492 sha256=14029cad09fa5cc6006f335f79f5dd41e6bedfef2a9f771c5ceb3ba62981caa9
+03-07 23:16:54.702 I/ZNetVpnService(23359): onCreate complete
+03-07 23:16:54.710 I/ZNetVpnService(23359): onStartCommand action=com.example.v2raylitetest.action.STOP state=IDLE
+03-07 23:16:54.732 I/NotificationManager(23359): com.example.v2raylitetest: cancel(3002)
+03-07 23:16:54.743 I/ZNetVpnService(23359): STATE IDLE -> STOPPED (stop noop reason=action_stop)
+03-07 23:16:54.794 I/ZNetVpnService(23359): onDestroy called
+03-07 23:16:54.797 I/NotificationManager(23359): com.example.v2raylitetest: cancel(3002)
+03-07 23:16:54.798 I/ZNetVpnService(23359): STATE STOPPED -> STOPPED (stop noop reason=onDestroy)
+03-07 23:16:55.638 D/NotificationService( 2087): clearEffects :0|org.telegram.messenger|623616306|null|10174
+03-07 23:16:55.638 D/NotificationService( 2087): clearEffects CurrentUser AFWuser or AllUser :0|org.telegram.messenger|623616306|null|10174
+03-07 23:16:56.302 I/ZNetVpnService(23359): CONFIG onCreate path=/data/user/0/com.example.v2raylitetest/files/hev_tun.yaml size=230 mtime=1772914614836 sha256=14029cad09fa5cc6006f335f79f5dd41e6bedfef2a9f771c5ceb3ba62981caa9
+03-07 23:16:56.304 I/ZNetVpnService(23359): onCreate complete
+03-07 23:16:56.322 I/ZNetVpnService(23359): onStartCommand action=com.example.v2raylitetest.action.START state=IDLE
+03-07 23:16:56.362 I/NotificationService( 2087): enqueueNotificationInternal: pkg=com.example.v2raylitetest id=3001 notification=Notification(channel=*** shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x4a color=0x00000000 category=service vis=PRIVATE)
+03-07 23:16:56.367 I/NotificationService( 2087): enqueueNotificationInternal: pkg=com.example.v2raylitetest id=3001 notification=Notification(channel=*** shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0xa color=0x00000000 category=service vis=PRIVATE)
+03-07 23:16:56.368 I/NotificationManager(23359): com.example.v2raylitetest: cancel(3002)
+03-07 23:16:56.414 I/ZNetVpnService(23359): CONFIG applyYamlIfValid source=extra path=/data/user/0/com.example.v2raylitetest/files/hev_tun.yaml size=230 mtime=1772914616372 sha256=14029cad09fa5cc6006f335f79f5dd41e6bedfef2a9f771c5ceb3ba62981caa9
+03-07 23:16:56.446 I/NotificationManager(23359): com.example.v2raylitetest: cancel(3002)
+03-07 23:16:56.450 I/ZNetVpnService(23359): STATE IDLE -> STOPPED (stop noop reason=pre_start_cleanup)
+03-07 23:16:56.523 I/ZNetVpnService(23359): CONFIG action_start/pre-start path=/data/user/0/com.example.v2raylitetest/files/hev_tun.yaml size=230 mtime=1772914616372 sha256=14029cad09fa5cc6006f335f79f5dd41e6bedfef2a9f771c5ceb3ba62981caa9
+03-07 23:16:56.532 I/ZNetVpnService(23359): STATE STOPPED -> STARTING (start begin reason=action_start)
+03-07 23:16:56.564 I/ZNetVpnService(23359): CONFIG startFully sha256=14029cad09fa5cc6006f335f79f5dd41e6bedfef2a9f771c5ceb3ba62981caa9
+03-07 23:16:56.738 I/NotificationManager( 2087): android: cancel(17)
+03-07 23:16:56.740 I/NotificationManager( 2087): android: cancel(17)
+03-07 23:16:56.749 I/NotificationManager( 2087): android: cancel(17)
+03-07 23:16:56.757 I/ZNetVpnService(23359): VPN established ok, tun fd=673
+03-07 23:16:56.769 I/ZNetVpnService(23359): CONFIG startFully path=/data/user/0/com.example.v2raylitetest/files/hev_tun.yaml size=230 mtime=1772914616372 sha256=14029cad09fa5cc6006f335f79f5dd41e6bedfef2a9f771c5ceb3ba62981caa9
+03-07 23:16:56.780 I/ZNetVpnService(23359): STATE STARTING -> RUNNING (start end)
+03-07 23:16:56.788 I/ZNetVpnService(23359): start hev thread
+03-07 23:17:00.288 I/NotificationManager(13772): com.whatsapp: cancel(10)
+03-07 23:17:00.954 I/NotificationService( 2087): pag com.scheler.superproxy dosen't have notification permission
+03-07 23:17:06.152 I/NotificationManager( 8601): org.telegram.messenger: cancel(2)
+03-07 23:17:06.296 I/NotificationService( 2087): enqueueNotificationInternal: pkg=org.telegram.messenger id=623616306 notification=Notification(channel=*** shortcut=ndid_-3671350989 contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff11acfa category=msg sortKey=9223370263940151807 actions=2 vis=PRIVATE locusId=LocusId[16_chars])
+03-07 23:17:06.297 I/NotificationService( 2087): enqueueNotificationInternal Channel Info : pkg=org.telegram.messenger id=623616306 importance =4
+03-07 23:17:06.530 I/NotificationService( 2087): buzzBeepBlinkLocked hasValidSound=true,hasValidVibrate=true,vibration=Composed{segments=[Step{amplitude=0.0, frequencyHz=0.0, duration=0}, Step{amplitude=-1.0, frequencyHz=0.0, duration=350}, Step{amplitude=0.0, frequencyHz=0.0, duration=250}, Step{amplitude=-1.0, frequencyHz=0.0, duration=350}], repeat=-1},key=0|org.telegram.messenger|623616306|null|10174
+03-07 23:17:06.534 I/NotificationService( 2087): Playing sound content://settings/system/notification_sound with attributes AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+03-07 23:17:16.094 I/NotificationManager( 8601): org.telegram.messenger: cancel(2)
+03-07 23:17:16.225 I/NotificationService( 2087): enqueueNotificationInternal: pkg=org.telegram.messenger id=623616306 notification=Notification(channel=*** shortcut=ndid_-3671350989 contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff11acfa category=msg sortKey=9223370263940142807 actions=2 vis=PRIVATE locusId=LocusId[16_chars])
+03-07 23:17:16.226 I/NotificationService( 2087): enqueueNotificationInternal Channel Info : pkg=org.telegram.messenger id=623616306 importance =2
+03-07 23:17:25.113 I/NotificationManager( 8601): org.telegram.messenger: cancel(2)
+03-07 23:17:25.115 I/NotificationManager( 8601): org.telegram.messenger: cancel(623616306)
+03-07 23:17:25.117 I/NotificationService( 2087): cancelNotificationLocked called,tell the app,reason = 8,sbn key = 0|org.telegram.messenger|623616306|null|10174
+03-07 23:17:29.586 I/NotificationManager( 8601): org.telegram.messenger: cancel(2)
+03-07 23:17:54.053 I/NotificationManager( 8601): org.telegram.messenger: cancel(2)
+03-07 23:17:54.154 I/NotificationService( 2087): enqueueNotificationInternal: pkg=org.telegram.messenger id=623616306 notification=Notification(channel=*** shortcut=ndid_-3671350989 contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff11acfa category=msg sortKey=9223370263940103807 actions=2 vis=PRIVATE locusId=LocusId[16_chars])
+03-07 23:17:54.155 I/NotificationService( 2087): enqueueNotificationInternal Channel Info : pkg=org.telegram.messenger id=623616306 importance =4
+03-07 23:17:54.382 I/NotificationService( 2087): buzzBeepBlinkLocked hasValidSound=true,hasValidVibrate=true,vibration=Composed{segments=[Step{amplitude=0.0, frequencyHz=0.0, duration=0}, Step{amplitude=-1.0, frequencyHz=0.0, duration=350}, Step{amplitude=0.0, frequencyHz=0.0, duration=250}, Step{amplitude=-1.0, frequencyHz=0.0, duration=350}], repeat=-1},key=0|org.telegram.messenger|623616306|null|10174
+03-07 23:17:54.390 I/NotificationService( 2087): Playing sound content://settings/system/notification_sound with attributes AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null

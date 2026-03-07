@@ -17,6 +17,7 @@ class SettingsStore(context: Context) {
         val selectedApps: List<String> = emptyList(),
         val mtu: Int = 1500,
         val animationsEnabled: Boolean = true,
+        val connectionStatsVisible: Boolean = true,
     )
 
     fun read(): Settings {
@@ -57,6 +58,7 @@ class SettingsStore(context: Context) {
             selectedApps = selectedApps,
             mtu = effectiveMtu,
             animationsEnabled = prefs.getBoolean(KEY_ANIMATIONS_ENABLED, true),
+            connectionStatsVisible = prefs.getBoolean(KEY_CONNECTION_STATS_VISIBLE, true),
         )
     }
 
@@ -137,6 +139,11 @@ class SettingsStore(context: Context) {
             partial.has(KEY_INTERFACE_DISABLE_ANIMATIONS) -> !partial.optBoolean(KEY_INTERFACE_DISABLE_ANIMATIONS, !current.animationsEnabled)
             else -> current.animationsEnabled
         }
+        val nextConnectionStatsVisible = when {
+            partial.has(KEY_CONNECTION_STATS_VISIBLE) -> partial.optBoolean(KEY_CONNECTION_STATS_VISIBLE, current.connectionStatsVisible)
+            partial.has(KEY_CONNECTION_STATS_VISIBLE_ALT) -> partial.optBoolean(KEY_CONNECTION_STATS_VISIBLE_ALT, current.connectionStatsVisible)
+            else -> current.connectionStatsVisible
+        }
         val next = Settings(
             dns = nextDns,
             socksPort = nextSocksPort,
@@ -146,6 +153,7 @@ class SettingsStore(context: Context) {
             selectedApps = nextSelectedApps,
             mtu = nextMtu,
             animationsEnabled = nextAnimationsEnabled,
+            connectionStatsVisible = nextConnectionStatsVisible,
         )
 
         val rulesArray = JSONArray()
@@ -162,6 +170,7 @@ class SettingsStore(context: Context) {
             .putString(KEY_SELECTED_APPS, selectedAppsArray.toString())
             .putInt(KEY_MTU, next.mtu.coerceIn(576, 1500))
             .putBoolean(KEY_ANIMATIONS_ENABLED, next.animationsEnabled)
+            .putBoolean(KEY_CONNECTION_STATS_VISIBLE, next.connectionStatsVisible)
             .putBoolean(KEY_MTU_USER_SET, partial.has(KEY_MTU) || prefs.getBoolean(KEY_MTU_USER_SET, false))
             .apply()
 
@@ -186,6 +195,8 @@ class SettingsStore(context: Context) {
             put(KEY_ANIMATIONS_ENABLED, settings.animationsEnabled)
             put(KEY_DISABLE_ANIMATIONS, !settings.animationsEnabled)
             put(KEY_INTERFACE_DISABLE_ANIMATIONS, !settings.animationsEnabled)
+            put(KEY_CONNECTION_STATS_VISIBLE, settings.connectionStatsVisible)
+            put(KEY_CONNECTION_STATS_VISIBLE_ALT, settings.connectionStatsVisible)
             put(
                 "routing",
                 JSONObject()
@@ -237,6 +248,8 @@ class SettingsStore(context: Context) {
         const val KEY_ANIMATIONS_ENABLED = "animationsEnabled"
         const val KEY_DISABLE_ANIMATIONS = "disableAnimations"
         const val KEY_INTERFACE_DISABLE_ANIMATIONS = "interface_disable_animations"
+        const val KEY_CONNECTION_STATS_VISIBLE = "connectionStatsVisible"
+        const val KEY_CONNECTION_STATS_VISIBLE_ALT = "connection_stats_visible"
 
         const val ROUTING_MODE_ALL_VPN = "all_vpn"
         const val ROUTING_MODE_ONLY_SELECTED = "only_selected"

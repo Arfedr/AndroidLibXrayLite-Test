@@ -3,6 +3,7 @@ package com.example.v2raylitetest
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -10,11 +11,16 @@ import android.content.pm.ServiceInfo
 import android.net.VpnService
 import android.os.Build
 import android.os.IBinder
+import android.os.Looper
 import android.os.ParcelFileDescriptor
+import android.os.Handler
+import android.os.SystemClock
 import android.service.quicksettings.TileService
+import android.net.TrafficStats
 import androidx.core.app.NotificationCompat
 import com.example.v2raylitetest.settings.SettingsStore
 import com.znet.hev.HevTunNative
+import java.util.Locale
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.Future
@@ -47,6 +53,23 @@ class ZNetVpnService : VpnService() {
     private lateinit var settingsStore: SettingsStore
     @Volatile
     private var isForegroundStarted: Boolean = false
+    private val uiHandler = Handler(Looper.getMainLooper())
+    @Volatile
+    private var trafficTickerRunning: Boolean = false
+    @Volatile
+    private var lastTrafficRxBytes: Long = TrafficStats.getTotalRxBytes().coerceAtLeast(0L)
+    @Volatile
+    private var lastTrafficTxBytes: Long = TrafficStats.getTotalTxBytes().coerceAtLeast(0L)
+    @Volatile
+    private var lastTrafficTsMs: Long = SystemClock.elapsedRealtime()
+    private val trafficTicker = object : Runnable {
+        override fun run() {
+            runCatching { updateForegroundNotification() }
+            if (trafficTickerRunning) {
+                uiHandler.postDelayed(this, 1_000L)
+            }
+        }
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -88,7 +111,11 @@ class ZNetVpnService : VpnService() {
                             if (providedYaml != null) {
                                 applyYamlIfValid(providedYaml, "extra")
                             }
-                            stopFully("pre_start_cleanup", stopServiceSelf = false)
+                            stopFully(
+                                reason = "pre_start_cleanup",
+                                stopServiceSelf = false,
+                                keepForeground = true
+                            )
                             val yaml = configRepository.readOrDefault()
                             if (!configRepository.isYamlValid(yaml)) {
                                 setState(State.ERROR, "start blocked: invalid YAML")
@@ -214,6 +241,7 @@ class ZNetVpnService : VpnService() {
 
             lastAppliedSha256 = sha256
             setState(State.RUNNING, "start end")
+            startTrafficTicker()
         } catch (t: Throwable) {
             logE(TAG, "startFully failed", t)
             setState(State.ERROR, "start error: ${t.message}")
@@ -221,9 +249,11 @@ class ZNetVpnService : VpnService() {
         }
     }
 
-    private fun stopFully(reason: String, stopServiceSelf: Boolean) {
+    private fun stopFully(reason: String, stopServiceSelf: Boolean, keepForeground: Boolean = false) {
         if (state == State.STOPPED || state == State.IDLE) {
-            cleanupForegroundIfNeeded(stopServiceSelf)
+            if (!keepForeground) {
+                cleanupForegroundIfNeeded(stopServiceSelf)
+            }
             setState(State.STOPPED, "stop noop reason=$reason")
             return
         }
@@ -276,16 +306,23 @@ class ZNetVpnService : VpnService() {
         nativeExecutor = null
         lastAppliedSha256 = null
 
-        cleanupForegroundIfNeeded(stopServiceSelf)
+        if (!keepForeground) {
+            cleanupForegroundIfNeeded(stopServiceSelf)
+        }
         setState(State.STOPPED, "stop end")
     }
 
     private fun cleanupForegroundIfNeeded(stopServiceSelf: Boolean) {
+        stopTrafficTicker()
         try {
             stopForeground(STOP_FOREGROUND_REMOVE)
             isForegroundStarted = false
         } catch (t: Throwable) {
             logW(TAG, "stopForeground failed: ${t.message}")
+        }
+        runCatching {
+            val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            manager.cancel(LEGACY_NOTIFICATION_STATUS_ID)
         }
 
         if (stopServiceSelf) {
@@ -297,16 +334,16 @@ class ZNetVpnService : VpnService() {
         if (isForegroundStarted) return
         val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(CHANNEL_ID, "Z-NET VPN", NotificationManager.IMPORTANCE_LOW)
-            manager.createNotificationChannel(channel)
+            val foregroundChannel = NotificationChannel(
+                CHANNEL_ID,
+                "Z-NET VPN Service",
+                NotificationManager.IMPORTANCE_DEFAULT
+            )
+            foregroundChannel.description = "Foreground VPN service channel"
+            manager.createNotificationChannel(foregroundChannel)
         }
 
-        val notification: Notification = NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("Z-NET")
-            .setContentText("VPN is running")
-            .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setOngoing(true)
-            .build()
+        val notification = buildForegroundNotification()
 
         if (Build.VERSION.SDK_INT >= 34) {
             startForeground(
@@ -318,6 +355,92 @@ class ZNetVpnService : VpnService() {
             startForeground(NOTIFICATION_ID, notification)
         }
         isForegroundStarted = true
+        updateForegroundNotification()
+    }
+
+    private fun startTrafficTicker() {
+        if (trafficTickerRunning) return
+        trafficTickerRunning = true
+        uiHandler.removeCallbacks(trafficTicker)
+        uiHandler.post(trafficTicker)
+    }
+
+    private fun stopTrafficTicker() {
+        trafficTickerRunning = false
+        uiHandler.removeCallbacks(trafficTicker)
+    }
+
+    private fun updateForegroundNotification() {
+        if (!isForegroundStarted) return
+        val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        val foreground = buildForegroundNotification()
+        runCatching { manager.notify(NOTIFICATION_ID, foreground) }
+            .onFailure { logE(TAG, "notify foreground failed", it) }
+        runCatching { manager.cancel(LEGACY_NOTIFICATION_STATUS_ID) }
+    }
+
+    private fun buildForegroundNotification(): Notification {
+        val contentTitle = buildNotificationTitle()
+        val contentText = buildNotificationText()
+        val openIntent = Intent(this, WebUiActivity::class.java).apply {
+            action = Intent.ACTION_MAIN
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            putExtra(VpnQuickTileService.EXTRA_OPEN_SCREEN, "connection")
+            putExtra(VpnQuickTileService.EXTRA_FROM_QS_TILE, true)
+        }
+        val pendingIntent = PendingIntent.getActivity(
+            this,
+            9401,
+            openIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        return NotificationCompat.Builder(this, CHANNEL_ID)
+            .setContentTitle(contentTitle)
+            .setContentText(contentText)
+            .setSmallIcon(R.drawable.ic_launcher_monochrome)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setCategory(NotificationCompat.CATEGORY_SERVICE)
+            .setContentIntent(pendingIntent)
+            .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
+            .build()
+    }
+
+    private fun buildNotificationTitle(): String {
+        val isActive = state == State.RUNNING || state == State.STARTING
+        val titleSuffix = currentRemarkForUi.trim().takeIf { it.isNotBlank() && it != "-" } ?: "VPN"
+        return if (isActive) titleSuffix else "VPN"
+    }
+
+    private fun buildNotificationText(): String {
+        val settings = settingsStore.read()
+        val showTraffic = settings.connectionStatsVisible
+        val isActive = state == State.RUNNING || state == State.STARTING
+        return when {
+            !isActive -> "VPN is idle"
+            !showTraffic -> "VPN is running"
+            else -> {
+                val nowMs = SystemClock.elapsedRealtime()
+                val rxNow = TrafficStats.getTotalRxBytes().coerceAtLeast(0L)
+                val txNow = TrafficStats.getTotalTxBytes().coerceAtLeast(0L)
+                val dtMs = (nowMs - lastTrafficTsMs).coerceAtLeast(1L)
+                val rxBps = ((rxNow - lastTrafficRxBytes).coerceAtLeast(0L) * 1000L) / dtMs
+                val txBps = ((txNow - lastTrafficTxBytes).coerceAtLeast(0L) * 1000L) / dtMs
+                lastTrafficRxBytes = rxNow
+                lastTrafficTxBytes = txNow
+                lastTrafficTsMs = nowMs
+                "\u2193 ${formatRate(rxBps)}  \u2191 ${formatRate(txBps)}"
+            }
+        }
+    }
+
+    private fun formatRate(valueBps: Long): String {
+        val v = valueBps.coerceAtLeast(0L).toDouble()
+        return when {
+            v >= 1024.0 * 1024.0 -> String.format(Locale.US, "%.2f MB/s", v / (1024.0 * 1024.0))
+            v >= 1024.0 -> String.format(Locale.US, "%.1f KB/s", v / 1024.0)
+            else -> "${v.toInt()} B/s"
+        }
     }
 
     private fun logConfigFingerprint(prefix: String) {
@@ -334,6 +457,7 @@ class ZNetVpnService : VpnService() {
         logI(TAG, "STATE $old -> $newState ($reason)")
         currentStateForUi = newState.name
         VpnRuntimeStateStore.write(this, newState.name)
+        runCatching { updateForegroundNotification() }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             runCatching {
                 TileService.requestListeningState(
@@ -395,8 +519,9 @@ class ZNetVpnService : VpnService() {
 
     companion object {
         private const val TAG = "ZNetVpnService"
-        private const val CHANNEL_ID = "znet_vpn"
+        private const val CHANNEL_ID = "znet_vpn_fg_v3"
         private const val NOTIFICATION_ID = 3001
+        private const val LEGACY_NOTIFICATION_STATUS_ID = 3002
 
         private const val NATIVE_JOIN_TIMEOUT_SEC = 8L
         private const val EXECUTOR_TERMINATION_TIMEOUT_SEC = 2L
