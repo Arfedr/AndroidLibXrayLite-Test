@@ -1,0 +1,530 @@
+--------- beginning of main
+03-07 22:29:51.439 D/ZNET_WEBVIEW(13873): handleIncomingIntent action=android.intent.action.MAIN data=null
+03-07 22:29:52.026 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8 hit=true
+03-07 22:29:52.114 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/app.css?v=dev hit=true
+03-07 22:29:52.118 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/premium.svg hit=true
+03-07 22:29:52.122 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/logo.svg hit=true
+03-07 22:29:52.144 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/main.js hit=true
+03-07 22:29:52.184 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/power.svg hit=true
+03-07 22:29:52.220 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/speed-up.svg hit=true
+03-07 22:29:52.253 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/speed-down.svg hit=true
+03-07 22:29:52.302 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/dropdown.svg hit=true
+03-07 22:29:52.305 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/connection.svg hit=true
+03-07 22:29:52.315 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/mts.svg hit=true
+03-07 22:29:52.349 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/megaphone.svg hit=true
+03-07 22:29:52.370 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/beeline.svg hit=true
+03-07 22:29:52.374 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/t2.svg hit=true
+03-07 22:29:52.377 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/op-cta.svg hit=true
+03-07 22:29:52.388 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/edit-Backgroung.png hit=true
+03-07 22:29:52.394 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/chevron-right.svg hit=true
+03-07 22:29:52.394 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/pencil.svg hit=true
+03-07 22:29:52.398 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/user-plus.svg hit=true
+03-07 22:29:52.402 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/bell.svg hit=true
+03-07 22:29:52.406 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/lifebuoy.svg hit=true
+03-07 22:29:52.408 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/brand-telegram.svg hit=true
+03-07 22:29:52.417 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/Elastre.ttf hit=true
+03-07 22:29:52.418 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/receipt.svg hit=true
+03-07 22:29:52.785 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/background.mp4 hit=true
+03-07 22:29:52.785 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/background.mp4 hit=true
+03-07 22:29:52.818 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/activity.svg hit=true
+03-07 22:29:53.015 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/settings-head.svg hit=true
+03-07 22:29:53.020 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/palette.svg hit=true
+03-07 22:29:53.022 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/brand-tabler.svg hit=true
+03-07 22:29:53.030 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/bug.svg hit=true
+03-07 22:29:53.032 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/book.svg hit=true
+03-07 22:29:53.033 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/route.svg hit=true
+03-07 22:29:53.038 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/connection.svg hit=true
+03-07 22:29:53.040 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/profile.svg hit=true
+03-07 22:29:53.041 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/setting.svg hit=true
+03-07 22:29:53.066 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/device-floppy.svg hit=true
+03-07 22:29:53.262 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/i18n/i18n.js hit=true
+03-07 22:29:53.266 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/core/context.js hit=true
+03-07 22:29:53.269 D/ZNET_WEBVIEW(13873): onPageFinished url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8#connection
+03-07 22:29:53.272 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/core/initApp.js hit=true
+03-07 22:29:53.342 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/i18n/lang_ru.js hit=true
+03-07 22:29:53.355 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/i18n/lang_en.js hit=true
+03-07 22:29:53.356 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/core/constants.js hit=true
+03-07 22:29:53.358 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_profile_badges.js hit=true
+03-07 22:29:53.362 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/core/dom.js hit=true
+03-07 22:29:53.374 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/pwa/pwa_sw.js hit=true
+03-07 22:29:53.380 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/api/api_telemetry.js hit=true
+03-07 22:29:53.381 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/media/media_video_loop.js hit=true
+03-07 22:29:53.386 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_app_dropdown.js hit=true
+03-07 22:29:53.388 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_action_status.js hit=true
+03-07 22:29:53.388 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/utils/utils_text.js hit=true
+03-07 22:29:53.397 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_profile_edit.js hit=true
+03-07 22:29:53.397 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_full_edit_stack.js hit=true
+03-07 22:29:53.398 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/utils/utils_net.js hit=true
+03-07 22:29:53.401 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_inline_settings_stack.js hit=true
+03-07 22:29:53.402 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_server_picker.js hit=true
+03-07 22:29:53.405 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_micro_anims.js hit=true
+03-07 22:29:53.410 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_connection_button.js hit=true
+03-07 22:29:53.411 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_swiper_nav.js hit=true
+03-07 22:29:53.411 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/pwa/pwa_install.js hit=true
+03-07 22:29:53.542 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/api/api_base.js hit=true
+03-07 22:29:53.550 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/utils/utils_storage.js hit=true
+03-07 22:29:53.561 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_edit_stacks_shared.js hit=true
+03-07 22:29:53.571 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/utils/utils_dom.js hit=true
+03-07 22:29:53.572 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/api/api_vpn_adapter.js hit=true
+03-07 22:29:53.576 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/utils/utils_platform.js hit=true
+03-07 22:29:53.763 D/ZNET_WEBVIEW(13873): onPageFinished url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8#connection
+03-07 22:29:54.050 D/ZNET_WEBVIEW(13873): onPageFinished url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8#connection
+03-07 22:29:54.310 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/connection.svg hit=true
+03-07 22:29:54.328 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/flags/de.svg hit=true
+03-07 22:29:54.372 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/flags/se.svg hit=true
+03-07 22:29:54.385 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/flags/fi.svg hit=true
+03-07 22:29:54.417 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/flags/us.svg hit=true
+03-07 22:29:54.431 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/flags/cy.svg hit=true
+03-07 22:29:55.616 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.svg hit=true
+03-07 22:29:55.619 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-256x256.png hit=true
+03-07 22:29:55.620 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-128x128.png hit=true
+03-07 22:29:55.632 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-48x48.png hit=true
+03-07 22:29:55.635 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-512x512.png hit=true
+03-07 22:29:55.639 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-192x192.png hit=true
+03-07 22:29:55.641 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-16x16.png hit=true
+03-07 22:29:55.642 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.ico hit=true
+03-07 22:29:55.642 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-64x64.png hit=true
+03-07 22:29:55.643 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-32x32.png hit=true
+03-07 22:29:55.863 D/ZNET_WEBVIEW(13873): onPageFinished url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8#connection
+03-07 22:29:55.949 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.svg
+03-07 22:29:55.949 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-256x256.png
+03-07 22:29:55.950 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-128x128.png
+03-07 22:29:55.950 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-48x48.png
+03-07 22:29:55.951 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-512x512.png
+03-07 22:29:55.952 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-192x192.png
+03-07 22:29:55.952 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-16x16.png
+03-07 22:29:55.953 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.ico
+03-07 22:29:55.953 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-64x64.png
+03-07 22:29:55.953 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-32x32.png
+03-07 22:29:55.954 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.svg
+03-07 22:29:55.954 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-256x256.png
+03-07 22:29:55.955 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-128x128.png
+03-07 22:29:55.955 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-48x48.png
+03-07 22:29:55.955 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-512x512.png
+03-07 22:29:55.956 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-16x16.png
+03-07 22:29:55.956 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-192x192.png
+03-07 22:29:55.956 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.ico
+03-07 22:29:55.956 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-64x64.png
+03-07 22:29:55.956 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-32x32.png
+03-07 22:29:57.486 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/api/app/ui/click hit=false
+03-07 22:29:57.518 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/api/app/vpn/action hit=false
+03-07 22:29:57.540 E/ZNET_WEBVIEW(13873): onReceivedError code=-2 desc=net::ERR_NAME_NOT_RESOLVED url=https://appassets.androidplatform.net/api/app/ui/click
+03-07 22:29:57.543 E/ZNET_WEBVIEW(13873): onReceivedError code=-2 desc=net::ERR_NAME_NOT_RESOLVED url=https://appassets.androidplatform.net/api/app/vpn/action
+03-07 22:29:57.670 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/api/app/vpn/action hit=false
+03-07 22:29:57.697 I/ZNetVpnService(13873): CONFIG onCreate path=/data/user/0/com.example.v2raylitetest/files/hev_tun.yaml size=262 mtime=1772909221496 sha256=816496524db93bfc24e2f11d0b367f3acbc93972c020f4a33c47444ce4c29411
+03-07 22:29:57.704 I/ZNetVpnService(13873): onCreate complete
+03-07 22:29:57.723 I/ZNetVpnService(13873): onStartCommand action=com.example.v2raylitetest.action.STOP state=IDLE
+03-07 22:29:57.729 E/ZNET_WEBVIEW(13873): onReceivedError code=-2 desc=net::ERR_NAME_NOT_RESOLVED url=https://appassets.androidplatform.net/api/app/vpn/action
+03-07 22:29:57.737 I/ZNetVpnService(13873): STATE IDLE -> STOPPED (stop noop reason=action_stop)
+03-07 22:29:57.765 I/ZNetVpnService(13873): onDestroy called
+03-07 22:29:57.769 I/ZNetVpnService(13873): STATE STOPPED -> STOPPED (stop noop reason=onDestroy)
+03-07 22:29:58.949 I/ZNetVpnService(13873): CONFIG onCreate path=/data/user/0/com.example.v2raylitetest/files/hev_tun.yaml size=262 mtime=1772911797860 sha256=816496524db93bfc24e2f11d0b367f3acbc93972c020f4a33c47444ce4c29411
+03-07 22:29:58.956 I/ZNetVpnService(13873): onCreate complete
+03-07 22:29:58.973 I/ZNetVpnService(13873): onStartCommand action=com.example.v2raylitetest.action.START state=IDLE
+03-07 22:29:59.042 I/ZNetVpnService(13873): CONFIG applyYamlIfValid source=extra path=/data/user/0/com.example.v2raylitetest/files/hev_tun.yaml size=262 mtime=1772911799008 sha256=816496524db93bfc24e2f11d0b367f3acbc93972c020f4a33c47444ce4c29411
+03-07 22:29:59.082 I/ZNetVpnService(13873): STATE IDLE -> STOPPED (stop noop reason=pre_start_cleanup)
+03-07 22:29:59.126 I/ZNetVpnService(13873): CONFIG action_start/pre-start path=/data/user/0/com.example.v2raylitetest/files/hev_tun.yaml size=262 mtime=1772911799008 sha256=816496524db93bfc24e2f11d0b367f3acbc93972c020f4a33c47444ce4c29411
+03-07 22:29:59.141 I/ZNetVpnService(13873): STATE STOPPED -> STARTING (start begin reason=action_start)
+03-07 22:29:59.164 I/ZNetVpnService(13873): CONFIG startFully sha256=816496524db93bfc24e2f11d0b367f3acbc93972c020f4a33c47444ce4c29411
+03-07 22:29:59.362 I/ZNetVpnService(13873): VPN established ok, tun fd=630
+03-07 22:29:59.378 I/ZNetVpnService(13873): CONFIG startFully path=/data/user/0/com.example.v2raylitetest/files/hev_tun.yaml size=262 mtime=1772911799008 sha256=816496524db93bfc24e2f11d0b367f3acbc93972c020f4a33c47444ce4c29411
+03-07 22:29:59.416 I/ZNetVpnService(13873): STATE STARTING -> RUNNING (start end)
+03-07 22:29:59.422 I/ZNetVpnService(13873): start hev thread
+03-07 22:30:06.549 I/ZNetVpnService(13873): onTaskRemoved: keep service alive (no restart while RUNNING)
+03-07 22:30:15.175 D/ZNET_WEBVIEW(13873): handleIncomingIntent action=android.service.quicksettings.action.QS_TILE_PREFERENCES data=null
+03-07 22:30:15.197 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8 hit=true
+03-07 22:30:15.363 E/ZNET_WEBVIEW(13873): WebView renderer gone: didCrash=false priorityAtExit=2
+03-07 22:30:15.761 D/ZNET_WEBVIEW(13873): handleIncomingIntent action=android.service.quicksettings.action.QS_TILE_PREFERENCES data=null
+03-07 22:30:15.768 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8 hit=true
+03-07 22:30:16.789 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/app.css?v=dev hit=true
+03-07 22:30:16.790 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/logo.svg hit=true
+03-07 22:30:16.798 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/premium.svg hit=true
+03-07 22:30:16.808 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/main.js hit=true
+03-07 22:30:16.842 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/power.svg hit=true
+03-07 22:30:16.852 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/speed-up.svg hit=true
+03-07 22:30:16.865 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/speed-down.svg hit=true
+03-07 22:30:16.931 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/connection.svg hit=true
+03-07 22:30:16.932 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/dropdown.svg hit=true
+03-07 22:30:16.933 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/mts.svg hit=true
+03-07 22:30:16.936 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/beeline.svg hit=true
+03-07 22:30:16.938 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/megaphone.svg hit=true
+03-07 22:30:16.939 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/op-cta.svg hit=true
+03-07 22:30:16.940 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/connection.svg hit=true
+03-07 22:30:16.942 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/dropdown.svg hit=true
+03-07 22:30:16.942 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/t2.svg hit=true
+03-07 22:30:16.944 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/edit-Backgroung.png hit=true
+03-07 22:30:16.945 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/pencil.svg hit=true
+03-07 22:30:16.952 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/chevron-right.svg hit=true
+03-07 22:30:16.952 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/user-plus.svg hit=true
+03-07 22:30:16.953 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/receipt.svg hit=true
+03-07 22:30:16.954 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/bell.svg hit=true
+03-07 22:30:16.957 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/lifebuoy.svg hit=true
+03-07 22:30:16.960 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/brand-telegram.svg hit=true
+03-07 22:30:16.965 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/activity.svg hit=true
+03-07 22:30:16.968 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/settings-head.svg hit=true
+03-07 22:30:16.972 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/route.svg hit=true
+03-07 22:30:16.975 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/palette.svg hit=true
+03-07 22:30:16.976 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/brand-tabler.svg hit=true
+03-07 22:30:16.976 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/bug.svg hit=true
+03-07 22:30:16.987 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/book.svg hit=true
+03-07 22:30:16.988 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/profile.svg hit=true
+03-07 22:30:16.989 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/connection.svg hit=true
+03-07 22:30:16.990 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/setting.svg hit=true
+03-07 22:30:16.992 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/Elastre.ttf hit=true
+03-07 22:30:17.200 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/background.mp4 hit=true
+03-07 22:30:17.202 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/background.mp4 hit=true
+03-07 22:30:17.241 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/device-floppy.svg hit=true
+03-07 22:30:17.332 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/i18n/i18n.js hit=true
+03-07 22:30:17.334 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/core/context.js hit=true
+03-07 22:30:17.336 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/core/initApp.js hit=true
+03-07 22:30:17.363 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/core/dom.js hit=true
+03-07 22:30:17.364 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/core/constants.js hit=true
+03-07 22:30:17.365 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/i18n/lang_ru.js hit=true
+03-07 22:30:17.368 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/i18n/lang_en.js hit=true
+03-07 22:30:17.373 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_profile_badges.js hit=true
+03-07 22:30:17.373 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/api/api_telemetry.js hit=true
+03-07 22:30:17.378 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/pwa/pwa_sw.js hit=true
+03-07 22:30:17.387 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/media/media_video_loop.js hit=true
+03-07 22:30:17.390 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/utils/utils_text.js hit=true
+03-07 22:30:17.390 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_action_status.js hit=true
+03-07 22:30:17.392 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/pwa/pwa_install.js hit=true
+03-07 22:30:17.393 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_app_dropdown.js hit=true
+03-07 22:30:17.395 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_profile_edit.js hit=true
+03-07 22:30:17.396 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_connection_button.js hit=true
+03-07 22:30:17.396 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_full_edit_stack.js hit=true
+03-07 22:30:17.398 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/utils/utils_net.js hit=true
+03-07 22:30:17.399 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_server_picker.js hit=true
+03-07 22:30:17.399 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_micro_anims.js hit=true
+03-07 22:30:17.400 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_swiper_nav.js hit=true
+03-07 22:30:17.404 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_inline_settings_stack.js hit=true
+03-07 22:30:17.416 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/api/api_base.js hit=true
+03-07 22:30:17.448 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/utils/utils_storage.js hit=true
+03-07 22:30:17.449 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/utils/utils_platform.js hit=true
+03-07 22:30:17.455 D/ZNET_WEBVIEW(13873): onPageFinished url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8#connection
+03-07 22:30:17.471 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/utils/utils_dom.js hit=true
+03-07 22:30:17.473 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/api/api_vpn_adapter.js hit=true
+03-07 22:30:17.479 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_edit_stacks_shared.js hit=true
+03-07 22:30:17.669 D/ZNET_WEBVIEW(13873): onPageFinished url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8#connection
+03-07 22:30:17.730 D/ZNET_WEBVIEW(13873): onPageFinished url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8#connection
+03-07 22:30:17.902 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/connection.svg hit=true
+03-07 22:30:17.929 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/flags/fi.svg hit=true
+03-07 22:30:17.929 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/flags/us.svg hit=true
+03-07 22:30:17.930 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/flags/se.svg hit=true
+03-07 22:30:17.931 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/flags/cy.svg hit=true
+03-07 22:30:17.934 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/flags/de.svg hit=true
+03-07 22:30:18.624 D/ZNET_WEBVIEW(13873): onPageFinished url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8#connection
+03-07 22:30:18.647 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-512x512.png hit=true
+03-07 22:30:18.651 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-128x128.png hit=true
+03-07 22:30:18.651 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-48x48.png hit=true
+03-07 22:30:18.652 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-256x256.png hit=true
+03-07 22:30:18.654 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-192x192.png hit=true
+03-07 22:30:18.655 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.svg hit=true
+03-07 22:30:18.659 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-64x64.png hit=true
+03-07 22:30:18.665 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-32x32.png hit=true
+03-07 22:30:18.670 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-16x16.png hit=true
+03-07 22:30:18.671 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.ico hit=true
+03-07 22:30:18.852 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-512x512.png
+03-07 22:30:18.853 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-128x128.png
+03-07 22:30:18.880 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-48x48.png
+03-07 22:30:18.881 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-256x256.png
+03-07 22:30:18.882 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-192x192.png
+03-07 22:30:18.910 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.svg
+03-07 22:30:18.911 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-64x64.png
+03-07 22:30:18.944 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-32x32.png
+03-07 22:30:18.946 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-512x512.png
+03-07 22:30:18.954 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-128x128.png
+03-07 22:30:18.954 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-48x48.png
+03-07 22:30:18.955 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-256x256.png
+03-07 22:30:18.955 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-16x16.png
+03-07 22:30:18.956 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-192x192.png
+03-07 22:30:18.956 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.ico
+03-07 22:30:18.957 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.svg
+03-07 22:30:18.957 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-64x64.png
+03-07 22:30:18.957 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-32x32.png
+03-07 22:30:18.958 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-16x16.png
+03-07 22:30:18.958 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.ico
+03-07 22:30:25.910 D/ZNET_WEBVIEW(13873): handleIncomingIntent action=android.service.quicksettings.action.QS_TILE_PREFERENCES data=null
+03-07 22:30:25.932 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8 hit=true
+03-07 22:30:26.174 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/app.css?v=dev hit=true
+03-07 22:30:26.188 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/logo.svg hit=true
+03-07 22:30:26.193 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/main.js hit=true
+03-07 22:30:26.218 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/premium.svg hit=true
+03-07 22:30:26.299 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/power.svg hit=true
+03-07 22:30:26.300 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/speed-up.svg hit=true
+03-07 22:30:26.401 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/speed-down.svg hit=true
+03-07 22:30:26.459 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/connection.svg hit=true
+03-07 22:30:26.493 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/dropdown.svg hit=true
+03-07 22:30:26.506 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/megaphone.svg hit=true
+03-07 22:30:26.527 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/beeline.svg hit=true
+03-07 22:30:26.531 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/t2.svg hit=true
+03-07 22:30:26.540 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/mts.svg hit=true
+03-07 22:30:26.557 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/op-cta.svg hit=true
+03-07 22:30:26.727 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/pencil.svg hit=true
+03-07 22:30:26.730 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/chevron-right.svg hit=true
+03-07 22:30:26.731 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/user-plus.svg hit=true
+03-07 22:30:26.733 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/edit-Backgroung.png hit=true
+03-07 22:30:26.741 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/receipt.svg hit=true
+03-07 22:30:26.753 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/bell.svg hit=true
+03-07 22:30:26.773 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/activity.svg hit=true
+03-07 22:30:26.775 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/brand-telegram.svg hit=true
+03-07 22:30:26.781 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/Elastre.ttf hit=true
+03-07 22:30:26.785 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/lifebuoy.svg hit=true
+03-07 22:30:26.862 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/background.mp4 hit=true
+03-07 22:30:26.866 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/background.mp4 hit=true
+03-07 22:30:26.901 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/route.svg hit=true
+03-07 22:30:26.904 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/settings-head.svg hit=true
+03-07 22:30:26.906 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/palette.svg hit=true
+03-07 22:30:26.909 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/profile.svg hit=true
+03-07 22:30:26.912 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/brand-tabler.svg hit=true
+03-07 22:30:26.917 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/setting.svg hit=true
+03-07 22:30:26.917 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/bug.svg hit=true
+03-07 22:30:26.919 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/connection.svg hit=true
+03-07 22:30:26.920 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/book.svg hit=true
+03-07 22:30:26.920 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/device-floppy.svg hit=true
+03-07 22:30:27.012 D/ZNET_WEBVIEW(13873): onPageFinished url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8#connection
+03-07 22:30:27.078 D/ZNET_WEBVIEW(13873): onPageFinished url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8#connection
+03-07 22:30:27.179 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/i18n/i18n.js hit=true
+03-07 22:30:27.183 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/core/initApp.js hit=true
+03-07 22:30:27.185 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/core/context.js hit=true
+03-07 22:30:27.207 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/i18n/lang_ru.js hit=true
+03-07 22:30:27.208 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/i18n/lang_en.js hit=true
+03-07 22:30:27.215 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/core/constants.js hit=true
+03-07 22:30:27.217 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/core/dom.js hit=true
+03-07 22:30:27.221 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_profile_badges.js hit=true
+03-07 22:30:27.229 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/api/api_telemetry.js hit=true
+03-07 22:30:27.232 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/pwa/pwa_install.js hit=true
+03-07 22:30:27.232 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/media/media_video_loop.js hit=true
+03-07 22:30:27.236 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/utils/utils_text.js hit=true
+03-07 22:30:27.240 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/pwa/pwa_sw.js hit=true
+03-07 22:30:27.243 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/utils/utils_net.js hit=true
+03-07 22:30:27.246 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_app_dropdown.js hit=true
+03-07 22:30:27.247 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_action_status.js hit=true
+03-07 22:30:27.249 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_profile_edit.js hit=true
+03-07 22:30:27.250 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_connection_button.js hit=true
+03-07 22:30:27.251 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_full_edit_stack.js hit=true
+03-07 22:30:27.277 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_inline_settings_stack.js hit=true
+03-07 22:30:27.287 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_swiper_nav.js hit=true
+03-07 22:30:27.287 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_micro_anims.js hit=true
+03-07 22:30:27.290 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_server_picker.js hit=true
+03-07 22:30:27.295 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/api/api_base.js hit=true
+03-07 22:30:27.298 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/utils/utils_storage.js hit=true
+03-07 22:30:27.298 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/utils/utils_platform.js hit=true
+03-07 22:30:27.318 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/utils/utils_dom.js hit=true
+03-07 22:30:27.325 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/api/api_vpn_adapter.js hit=true
+03-07 22:30:27.328 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_edit_stacks_shared.js hit=true
+03-07 22:30:27.466 D/ZNET_WEBVIEW(13873): onPageFinished url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8#connection
+03-07 22:30:27.499 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/connection.svg hit=true
+03-07 22:30:27.526 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/flags/de.svg hit=true
+03-07 22:30:27.536 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/flags/fi.svg hit=true
+03-07 22:30:27.537 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/flags/us.svg hit=true
+03-07 22:30:27.540 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/flags/cy.svg hit=true
+03-07 22:30:27.543 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/flags/se.svg hit=true
+03-07 22:30:27.906 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/api/app/ui/click hit=false
+03-07 22:30:27.910 D/ZNET_WEBVIEW(13873): onPageFinished url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8#connection
+03-07 22:30:28.036 D/ZNET_WEBVIEW(13873): onPageFinished url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8#connection
+03-07 22:30:28.323 E/ZNET_WEBVIEW(13873): onReceivedError code=-2 desc=net::ERR_NAME_NOT_RESOLVED url=https://appassets.androidplatform.net/api/app/ui/click
+03-07 22:30:28.604 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.svg hit=true
+03-07 22:30:28.613 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-192x192.png hit=true
+03-07 22:30:28.614 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-512x512.png hit=true
+03-07 22:30:28.615 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-64x64.png hit=true
+03-07 22:30:28.620 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-256x256.png hit=true
+03-07 22:30:28.621 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-48x48.png hit=true
+03-07 22:30:28.624 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-32x32.png hit=true
+03-07 22:30:28.625 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-128x128.png hit=true
+03-07 22:30:28.628 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.ico hit=true
+03-07 22:30:28.628 D/ZNET_WEBVIEW(13873): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-16x16.png hit=true
+03-07 22:30:28.694 D/ZNET_WEBVIEW(13873): onPageFinished url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8#connection
+03-07 22:30:28.742 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.svg
+03-07 22:30:28.743 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-192x192.png
+03-07 22:30:28.744 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-64x64.png
+03-07 22:30:28.744 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-512x512.png
+03-07 22:30:28.744 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-256x256.png
+03-07 22:30:28.745 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-48x48.png
+03-07 22:30:28.745 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-32x32.png
+03-07 22:30:28.746 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-128x128.png
+03-07 22:30:28.746 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.ico
+03-07 22:30:28.747 E/ZNET_WEBVIEW(13873): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-16x16.png
+03-07 22:30:28.748 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.svg
+03-07 22:30:28.748 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-192x192.png
+03-07 22:30:28.748 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-64x64.png
+03-07 22:30:28.748 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-512x512.png
+03-07 22:30:28.748 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-256x256.png
+03-07 22:30:28.749 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-48x48.png
+03-07 22:30:28.749 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-32x32.png
+03-07 22:30:28.749 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-128x128.png
+03-07 22:30:28.749 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.ico
+03-07 22:30:28.749 E/ZNET_WEBVIEW(13873): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-16x16.png
+03-07 22:30:32.461 I/ZNetVpnService(13873): onStartCommand action=com.example.v2raylitetest.action.STOP state=RUNNING
+03-07 22:30:32.479 I/ZNetVpnService(13873): STATE RUNNING -> STOPPING (stop begin reason=action_stop)
+03-07 22:30:32.521 I/ZNetVpnService(13873): HevTunNative.stop ret=0
+03-07 22:30:32.679 I/ZNetVpnService(13873): tun pfd closed
+03-07 22:30:32.702 I/ZNetVpnService(13873): HevTunNative.start returned ret=0
+03-07 22:30:32.710 I/ZNetVpnService(13873): native thread joined
+03-07 22:30:32.738 I/ZNetVpnService(13873): onDestroy called
+03-07 22:30:32.743 I/ZNetVpnService(13873): STATE STOPPING -> STOPPED (stop end)
+03-07 22:30:32.755 I/ZNetVpnService(13873): STATE STOPPED -> STOPPED (stop noop reason=onDestroy)
+03-07 22:30:42.999 I/ZNetVpnService(13873): CONFIG onCreate path=/data/user/0/com.example.v2raylitetest/files/hev_tun.yaml size=262 mtime=1772911799008 sha256=816496524db93bfc24e2f11d0b367f3acbc93972c020f4a33c47444ce4c29411
+03-07 22:30:43.005 I/ZNetVpnService(13873): onCreate complete
+03-07 22:30:43.006 I/ZNetVpnService(13873): onStartCommand action=com.example.v2raylitetest.action.START state=IDLE
+03-07 22:30:43.047 I/ZNetVpnService(13873): STATE IDLE -> STOPPED (stop noop reason=pre_start_cleanup)
+03-07 22:30:43.065 I/ZNetVpnService(13873): CONFIG action_start/pre-start path=/data/user/0/com.example.v2raylitetest/files/hev_tun.yaml size=262 mtime=1772911799008 sha256=816496524db93bfc24e2f11d0b367f3acbc93972c020f4a33c47444ce4c29411
+03-07 22:30:43.073 I/ZNetVpnService(13873): STATE STOPPED -> STARTING (start begin reason=action_start)
+03-07 22:30:43.079 I/ZNetVpnService(13873): CONFIG startFully sha256=816496524db93bfc24e2f11d0b367f3acbc93972c020f4a33c47444ce4c29411
+03-07 22:30:43.137 I/ZNetVpnService(13873): VPN established ok, tun fd=98
+03-07 22:30:43.171 I/ZNetVpnService(13873): CONFIG startFully path=/data/user/0/com.example.v2raylitetest/files/hev_tun.yaml size=262 mtime=1772911799008 sha256=816496524db93bfc24e2f11d0b367f3acbc93972c020f4a33c47444ce4c29411
+03-07 22:30:43.183 I/ZNetVpnService(13873): STATE STARTING -> RUNNING (start end)
+03-07 22:30:43.194 I/ZNetVpnService(13873): start hev thread
+03-07 22:30:48.238 I/ZNetVpnService(13873): onTaskRemoved: keep service alive (no restart while RUNNING)
+03-07 22:30:53.359 I/ZNetVpnService(13873): onStartCommand action=com.example.v2raylitetest.action.STOP state=RUNNING
+03-07 22:30:53.368 I/ZNetVpnService(13873): STATE RUNNING -> STOPPING (stop begin reason=action_stop)
+03-07 22:30:53.374 I/ZNetVpnService(13873): HevTunNative.stop ret=0
+03-07 22:30:53.414 I/ZNetVpnService(13873): HevTunNative.start returned ret=0
+03-07 22:30:53.447 I/ZNetVpnService(13873): tun pfd closed
+03-07 22:30:53.450 I/ZNetVpnService(13873): native thread joined
+03-07 22:30:53.467 I/ZNetVpnService(13873): onDestroy called
+03-07 22:30:53.482 I/ZNetVpnService(13873): STATE STOPPING -> STOPPED (stop end)
+03-07 22:30:53.493 I/ZNetVpnService(13873): STATE STOPPED -> STOPPED (stop noop reason=onDestroy)
+03-07 22:35:45.170 D/ZNET_WEBVIEW(16207): handleIncomingIntent action=android.intent.action.MAIN data=null
+03-07 22:35:45.635 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8 hit=true
+03-07 22:35:45.689 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/app.css?v=dev hit=true
+03-07 22:35:45.692 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/logo.svg hit=true
+03-07 22:35:45.696 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/main.js hit=true
+03-07 22:35:45.704 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/premium.svg hit=true
+03-07 22:35:45.721 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/power.svg hit=true
+03-07 22:35:45.733 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/speed-up.svg hit=true
+03-07 22:35:45.756 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/speed-down.svg hit=true
+03-07 22:35:45.779 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/connection.svg hit=true
+03-07 22:35:45.780 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/dropdown.svg hit=true
+03-07 22:35:45.781 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/mts.svg hit=true
+03-07 22:35:45.793 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/megaphone.svg hit=true
+03-07 22:35:45.800 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/t2.svg hit=true
+03-07 22:35:45.800 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/beeline.svg hit=true
+03-07 22:35:45.803 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/op-cta.svg hit=true
+03-07 22:35:45.813 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/background.mp4 hit=true
+03-07 22:35:45.835 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/edit-Backgroung.png hit=true
+03-07 22:35:45.849 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/pencil.svg hit=true
+03-07 22:35:45.854 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/chevron-right.svg hit=true
+03-07 22:35:45.854 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/receipt.svg hit=true
+03-07 22:35:45.857 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/bell.svg hit=true
+03-07 22:35:45.859 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/brand-telegram.svg hit=true
+03-07 22:35:45.860 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/user-plus.svg hit=true
+03-07 22:35:45.862 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/lifebuoy.svg hit=true
+03-07 22:35:45.877 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/Elastre.ttf hit=true
+03-07 22:35:46.008 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/background.mp4 hit=true
+03-07 22:35:46.040 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/activity.svg hit=true
+03-07 22:35:46.049 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/settings-head.svg hit=true
+03-07 22:35:46.052 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/route.svg hit=true
+03-07 22:35:46.058 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/palette.svg hit=true
+03-07 22:35:46.060 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/brand-tabler.svg hit=true
+03-07 22:35:46.063 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/bug.svg hit=true
+03-07 22:35:46.067 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/book.svg hit=true
+03-07 22:35:46.188 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/profile.svg hit=true
+03-07 22:35:46.190 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/connection.svg hit=true
+03-07 22:35:46.194 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/setting.svg hit=true
+03-07 22:35:46.203 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/ui-icons-pack/outline/device-floppy.svg hit=true
+03-07 22:35:46.256 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/core/context.js hit=true
+03-07 22:35:46.258 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/i18n/i18n.js hit=true
+03-07 22:35:46.260 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/core/initApp.js hit=true
+03-07 22:35:46.283 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/core/constants.js hit=true
+03-07 22:35:46.285 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/core/dom.js hit=true
+03-07 22:35:46.286 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_profile_badges.js hit=true
+03-07 22:35:46.288 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/i18n/lang_ru.js hit=true
+03-07 22:35:46.291 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/i18n/lang_en.js hit=true
+03-07 22:35:46.310 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/api/api_telemetry.js hit=true
+03-07 22:35:46.311 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/pwa/pwa_sw.js hit=true
+03-07 22:35:46.318 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/pwa/pwa_install.js hit=true
+03-07 22:35:46.324 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_app_dropdown.js hit=true
+03-07 22:35:46.324 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/utils/utils_text.js hit=true
+03-07 22:35:46.324 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_action_status.js hit=true
+03-07 22:35:46.325 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/media/media_video_loop.js hit=true
+03-07 22:35:46.326 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/utils/utils_net.js hit=true
+03-07 22:35:46.331 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_connection_button.js hit=true
+03-07 22:35:46.333 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_profile_edit.js hit=true
+03-07 22:35:46.336 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_full_edit_stack.js hit=true
+03-07 22:35:46.336 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_micro_anims.js hit=true
+03-07 22:35:46.339 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_inline_settings_stack.js hit=true
+03-07 22:35:46.339 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_swiper_nav.js hit=true
+03-07 22:35:46.340 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_server_picker.js hit=true
+03-07 22:35:46.357 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/api/api_base.js hit=true
+03-07 22:35:46.395 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/utils/utils_platform.js hit=true
+03-07 22:35:46.395 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/utils/utils_storage.js hit=true
+03-07 22:35:46.419 D/ZNET_WEBVIEW(16207): onPageFinished url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8#connection
+03-07 22:35:46.422 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/utils/utils_dom.js hit=true
+03-07 22:35:46.447 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/api/api_vpn_adapter.js hit=true
+03-07 22:35:46.463 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/js/ui/ui_edit_stacks_shared.js hit=true
+03-07 22:35:47.072 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/connection.svg hit=true
+03-07 22:35:47.095 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/flags/de.svg hit=true
+03-07 22:35:47.097 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/flags/se.svg hit=true
+03-07 22:35:47.098 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/flags/fi.svg hit=true
+03-07 22:35:47.099 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/flags/cy.svg hit=true
+03-07 22:35:47.100 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/flags/us.svg hit=true
+03-07 22:35:47.249 D/ZNET_WEBVIEW(16207): onPageFinished url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8#connection
+03-07 22:35:47.337 D/ZNET_WEBVIEW(16207): onPageFinished url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8#connection
+03-07 22:35:47.668 D/ZNET_WEBVIEW(16207): onPageFinished url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8#connection
+03-07 22:35:47.670 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/api/app/ui/click hit=false
+03-07 22:35:47.733 D/ZNET_WEBVIEW(16207): onPageFinished url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8#connection
+03-07 22:35:47.799 E/ZNET_WEBVIEW(16207): onReceivedError code=-2 desc=net::ERR_NAME_NOT_RESOLVED url=https://appassets.androidplatform.net/api/app/ui/click
+03-07 22:35:47.825 D/ZNET_WEBVIEW(16207): onPageFinished url=https://appassets.androidplatform.net/assets/web/ui-app/app_live.html?v=8#connection
+03-07 22:35:48.190 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.svg hit=true
+03-07 22:35:48.203 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-512x512.png hit=true
+03-07 22:35:48.213 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-64x64.png hit=true
+03-07 22:35:48.214 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-192x192.png hit=true
+03-07 22:35:48.216 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-256x256.png hit=true
+03-07 22:35:48.218 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.ico hit=true
+03-07 22:35:48.224 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-128x128.png hit=true
+03-07 22:35:48.232 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-16x16.png hit=true
+03-07 22:35:48.234 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-48x48.png hit=true
+03-07 22:35:48.235 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-32x32.png hit=true
+03-07 22:35:48.239 E/ZNET_WEBVIEW(16207): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.svg
+03-07 22:35:48.245 E/ZNET_WEBVIEW(16207): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-512x512.png
+03-07 22:35:48.246 E/ZNET_WEBVIEW(16207): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-64x64.png
+03-07 22:35:48.248 E/ZNET_WEBVIEW(16207): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-192x192.png
+03-07 22:35:48.248 E/ZNET_WEBVIEW(16207): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-256x256.png
+03-07 22:35:48.249 E/ZNET_WEBVIEW(16207): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.ico
+03-07 22:35:48.249 E/ZNET_WEBVIEW(16207): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-128x128.png
+03-07 22:35:48.250 E/ZNET_WEBVIEW(16207): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-16x16.png
+03-07 22:35:48.250 E/ZNET_WEBVIEW(16207): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-48x48.png
+03-07 22:35:48.250 E/ZNET_WEBVIEW(16207): onReceivedError code=-1 desc=Ошибка сети. url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-32x32.png
+03-07 22:35:48.251 E/ZNET_WEBVIEW(16207): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.svg
+03-07 22:35:48.252 E/ZNET_WEBVIEW(16207): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-512x512.png
+03-07 22:35:48.252 E/ZNET_WEBVIEW(16207): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-64x64.png
+03-07 22:35:48.252 E/ZNET_WEBVIEW(16207): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/android-chrome-192x192.png
+03-07 22:35:48.252 E/ZNET_WEBVIEW(16207): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-256x256.png
+03-07 22:35:48.253 E/ZNET_WEBVIEW(16207): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon.ico
+03-07 22:35:48.253 E/ZNET_WEBVIEW(16207): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-128x128.png
+03-07 22:35:48.253 E/ZNET_WEBVIEW(16207): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-16x16.png
+03-07 22:35:48.253 E/ZNET_WEBVIEW(16207): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-48x48.png
+03-07 22:35:48.253 E/ZNET_WEBVIEW(16207): onReceivedHttpError code=404 reason=Not Found url=https://appassets.androidplatform.net/assets/web/ui-app/resources/favico/favicon-32x32.png
+03-07 22:35:49.008 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/api/app/vpn/action hit=false
+03-07 22:35:49.015 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/api/app/ui/click hit=false
+03-07 22:35:49.120 E/ZNET_WEBVIEW(16207): onReceivedError code=-2 desc=net::ERR_NAME_NOT_RESOLVED url=https://appassets.androidplatform.net/api/app/vpn/action
+03-07 22:35:49.122 E/ZNET_WEBVIEW(16207): onReceivedError code=-2 desc=net::ERR_NAME_NOT_RESOLVED url=https://appassets.androidplatform.net/api/app/ui/click
+03-07 22:35:49.185 D/ZNET_WEBVIEW(16207): intercept(request) url=https://appassets.androidplatform.net/api/app/vpn/action hit=false
+03-07 22:35:49.186 I/ZNetVpnService(16207): CONFIG onCreate path=/data/user/0/com.example.v2raylitetest/files/hev_tun.yaml size=262 mtime=1772911799008 sha256=816496524db93bfc24e2f11d0b367f3acbc93972c020f4a33c47444ce4c29411
+03-07 22:35:49.192 I/ZNetVpnService(16207): onCreate complete
+03-07 22:35:49.205 I/ZNetVpnService(16207): onStartCommand action=com.example.v2raylitetest.action.STOP state=IDLE
+03-07 22:35:49.228 I/ZNetVpnService(16207): STATE IDLE -> STOPPED (stop noop reason=action_stop)
+03-07 22:35:49.257 I/ZNetVpnService(16207): onDestroy called
+03-07 22:35:49.260 I/ZNetVpnService(16207): STATE STOPPED -> STOPPED (stop noop reason=onDestroy)
+03-07 22:35:49.287 E/ZNET_WEBVIEW(16207): onReceivedError code=-2 desc=net::ERR_NAME_NOT_RESOLVED url=https://appassets.androidplatform.net/api/app/vpn/action
+03-07 22:35:49.992 I/ZNetVpnService(16207): CONFIG onCreate path=/data/user/0/com.example.v2raylitetest/files/hev_tun.yaml size=262 mtime=1772912149352 sha256=816496524db93bfc24e2f11d0b367f3acbc93972c020f4a33c47444ce4c29411
+03-07 22:35:49.997 I/ZNetVpnService(16207): onCreate complete
+03-07 22:35:50.004 I/ZNetVpnService(16207): onStartCommand action=com.example.v2raylitetest.action.START state=IDLE
+03-07 22:35:50.060 I/ZNetVpnService(16207): CONFIG applyYamlIfValid source=extra path=/data/user/0/com.example.v2raylitetest/files/hev_tun.yaml size=262 mtime=1772912150028 sha256=816496524db93bfc24e2f11d0b367f3acbc93972c020f4a33c47444ce4c29411
+03-07 22:35:50.097 I/ZNetVpnService(16207): STATE IDLE -> STOPPED (stop noop reason=pre_start_cleanup)
+03-07 22:35:50.134 I/ZNetVpnService(16207): CONFIG action_start/pre-start path=/data/user/0/com.example.v2raylitetest/files/hev_tun.yaml size=262 mtime=1772912150028 sha256=816496524db93bfc24e2f11d0b367f3acbc93972c020f4a33c47444ce4c29411
+03-07 22:35:50.140 I/ZNetVpnService(16207): STATE STOPPED -> STARTING (start begin reason=action_start)
+03-07 22:35:50.145 I/ZNetVpnService(16207): CONFIG startFully sha256=816496524db93bfc24e2f11d0b367f3acbc93972c020f4a33c47444ce4c29411
+03-07 22:35:50.214 I/ZNetVpnService(16207): VPN established ok, tun fd=530
+03-07 22:35:50.230 I/ZNetVpnService(16207): CONFIG startFully path=/data/user/0/com.example.v2raylitetest/files/hev_tun.yaml size=262 mtime=1772912150028 sha256=816496524db93bfc24e2f11d0b367f3acbc93972c020f4a33c47444ce4c29411
+03-07 22:35:50.249 I/ZNetVpnService(16207): start hev thread
+03-07 22:35:50.251 I/ZNetVpnService(16207): STATE STARTING -> RUNNING (start end)
+03-07 22:35:57.396 I/ZNetVpnService(16207): onStartCommand action=com.example.v2raylitetest.action.STOP state=RUNNING
+03-07 22:35:57.403 I/ZNetVpnService(16207): STATE RUNNING -> STOPPING (stop begin reason=action_stop)
+03-07 22:35:57.410 I/ZNetVpnService(16207): HevTunNative.stop ret=0
+03-07 22:35:57.418 I/ZNetVpnService(16207): HevTunNative.start returned ret=0
+03-07 22:35:57.467 I/ZNetVpnService(16207): tun pfd closed
+03-07 22:35:57.469 I/ZNetVpnService(16207): native thread joined
+03-07 22:35:57.499 I/ZNetVpnService(16207): onDestroy called
+03-07 22:35:57.505 I/ZNetVpnService(16207): STATE STOPPING -> STOPPED (stop end)
+03-07 22:35:57.515 I/ZNetVpnService(16207): STATE STOPPED -> STOPPED (stop noop reason=onDestroy)

@@ -53,6 +53,10 @@ class ZNetVpnService : VpnService() {
         configRepository = ConfigRepository(this)
         settingsStore = SettingsStore(this)
         configRepository.ensureDefault()
+        val persistedState = VpnRuntimeStateStore.readState(this)
+        if (persistedState.isNotBlank()) {
+            currentStateForUi = persistedState
+        }
         logConfigFingerprint("onCreate")
         logI(TAG, "onCreate complete")
     }
@@ -77,6 +81,10 @@ class ZNetVpnService : VpnService() {
                             if (remark.isNotEmpty()) currentRemarkForUi = remark
                             if (xraySha.isNotEmpty()) currentXrayShaForUi = xraySha
                             val providedYaml = intent?.getStringExtra(EXTRA_CONFIG_TEXT)
+                            if ((state == State.RUNNING || state == State.STARTING) && providedYaml.isNullOrBlank()) {
+                                logI(TAG, "ACTION_START ignored: VPN already active and no new config provided")
+                                return@synchronized
+                            }
                             if (providedYaml != null) {
                                 applyYamlIfValid(providedYaml, "extra")
                             }
@@ -101,7 +109,7 @@ class ZNetVpnService : VpnService() {
             }
         }
 
-        return START_NOT_STICKY
+        return START_STICKY
     }
 
     override fun onBind(intent: Intent?): IBinder? {
@@ -129,6 +137,13 @@ class ZNetVpnService : VpnService() {
         }
         opExecutor.shutdownNow()
         super.onDestroy()
+    }
+
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        super.onTaskRemoved(rootIntent)
+        val running = state == State.RUNNING || state == State.STARTING
+        if (!running) return
+        logI(TAG, "onTaskRemoved: keep service alive (no restart while RUNNING)")
     }
 
     private fun applyYamlIfValid(text: String, source: String) {
@@ -318,6 +333,7 @@ class ZNetVpnService : VpnService() {
         state = newState
         logI(TAG, "STATE $old -> $newState ($reason)")
         currentStateForUi = newState.name
+        VpnRuntimeStateStore.write(this, newState.name)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             runCatching {
                 TileService.requestListeningState(

@@ -77,8 +77,10 @@ class VpnFacade(
         loadProfiles()
     }
 
-    fun release() {
-        runInWorker { stopPipeline("facade_release") }
+    fun release(stopVpn: Boolean = false) {
+        if (stopVpn) {
+            runInWorker { stopPipeline("facade_release") }
+        }
         executor.shutdownNow()
     }
 

@@ -10,6 +10,7 @@ import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.webkit.ConsoleMessage
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
@@ -44,6 +45,8 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
     @Volatile private var pendingStartConfig: String? = null
     @Volatile private var pendingRemark: String = "-"
     @Volatile private var pendingXraySha: String = "-"
+    @Volatile private var forceOpenConnectionScreen = false
+    @Volatile private var connectionNavAttempts = 0
 
     private val vpnPermissionLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK) {
@@ -245,6 +248,9 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
                 super.onPageFinished(view, url)
                 Log.d(TAG_WEBVIEW, "onPageFinished url=$url")
                 injectBridgeContract(view)
+                if (forceOpenConnectionScreen) {
+                    scheduleNavigateToConnectionScreen()
+                }
                 emitEvent(
                     JSONObject()
                         .put("type", "vpn.statusChanged")
@@ -259,6 +265,15 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
                             .toString()
                     )
                 }
+            }
+
+            override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+                Log.e(
+                    TAG_WEBVIEW,
+                    "WebView renderer gone: didCrash=${detail.didCrash()} priorityAtExit=${detail.rendererPriorityAtExit()}"
+                )
+                recoverFromRendererGone()
+                return true
             }
         }
     }
@@ -550,6 +565,99 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
         }
     }
 
+    private fun recoverFromRendererGone() {
+        runOnUiThread {
+            runCatching {
+                val restartIntent = Intent(this, WebUiActivity::class.java).apply {
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    action = intent?.action
+                    data = intent?.data
+                    putExtras(intent ?: Intent())
+                }
+                finish()
+                startActivity(restartIntent)
+            }.onFailure {
+                Log.e(TAG_WEBVIEW, "recoverFromRendererGone failed: ${it.message}", it)
+            }
+        }
+    }
+
+    private fun navigateToConnectionScreen() {
+        val js = """
+            (function () {
+              try {
+                document.body.classList.remove("no-scroll");
+                if (document.documentElement) {
+                  document.documentElement.classList.remove("no-scroll");
+                }
+                var navbar = document.querySelector(".navbar");
+                if (navbar) {
+                  navbar.classList.remove("is-settings-picker-mode");
+                }
+                var settingsDropdown = document.getElementById("editPanelServerDropdown");
+                if (settingsDropdown) {
+                  settingsDropdown.classList.remove("is-open");
+                  settingsDropdown.removeAttribute("data-picker-content");
+                }
+                var settingsPanel = document.getElementById("editPanelServerPickerPanel");
+                if (settingsPanel) {
+                  settingsPanel.setAttribute("aria-hidden", "true");
+                  settingsPanel.classList.remove("is-settings-detached");
+                  settingsPanel.classList.remove("is-profile-detached");
+                  settingsPanel.style.removeProperty("left");
+                  settingsPanel.style.removeProperty("right");
+                  settingsPanel.style.removeProperty("height");
+                }
+                var settingsBackdrop = document.querySelector("#editPanelServerDropdown [data-server-picker-backdrop]");
+                if (settingsBackdrop) {
+                  settingsBackdrop.setAttribute("aria-hidden", "true");
+                  settingsBackdrop.classList.remove("is-settings-detached");
+                  settingsBackdrop.classList.remove("is-profile-detached");
+                }
+                window.location.hash = "#connection";
+                if (window.history && typeof window.history.replaceState === "function") {
+                  window.history.replaceState(null, "", "#connection");
+                }
+                var navBtn = document.querySelector(".navbar [data-nav='connection']");
+                if (navBtn && typeof navBtn.click === "function") {
+                  navBtn.click();
+                }
+                var swiperHost = document.querySelector(".content-Panel");
+                var swiper = swiperHost && swiperHost.swiper;
+                if (swiper && typeof swiper.slideTo === "function") {
+                  var screens = Array.prototype.slice.call(document.querySelectorAll(".swiperTrack .screen[data-screen]"));
+                  var connectionIndex = screens.findIndex(function (node) {
+                    return String(node && node.getAttribute("data-screen") || "").trim().toLowerCase() === "connection";
+                  });
+                  if (connectionIndex < 0) {
+                    connectionIndex = 0;
+                  }
+                  swiper.slideTo(connectionIndex, 0, false);
+                }
+              } catch (e) {}
+            })();
+        """.trimIndent()
+        webView.post {
+            webView.evaluateJavascript(js, null)
+        }
+    }
+
+    private fun scheduleNavigateToConnectionScreen() {
+        if (!forceOpenConnectionScreen) return
+        val delays = longArrayOf(0L, 120L, 320L, 700L, 1300L)
+        delays.forEach { delay ->
+            webView.postDelayed({
+                if (!forceOpenConnectionScreen) return@postDelayed
+                navigateToConnectionScreen()
+                connectionNavAttempts += 1
+                if (connectionNavAttempts >= delays.size) {
+                    forceOpenConnectionScreen = false
+                    connectionNavAttempts = 0
+                }
+            }, delay)
+        }
+    }
+
     companion object {
         private const val TAG_WEBVIEW = "ZNET_WEBVIEW"
         private const val TAG_WEBVIEW_CONSOLE = "ZNET_WEB_CONSOLE"
@@ -563,7 +671,18 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
     }
 
     private fun handleIncomingIntent(incoming: Intent?) {
-        val data = incoming?.data ?: return
+        if (incoming == null) return
+        Log.d(TAG_WEBVIEW, "handleIncomingIntent action=${incoming.action} data=${incoming.data}")
+        if (incoming.getBooleanExtra(VpnQuickTileService.EXTRA_FROM_QS_TILE, false)
+            || incoming.getStringExtra(VpnQuickTileService.EXTRA_OPEN_SCREEN).orEmpty().equals("connection", ignoreCase = true)
+            || incoming.action.equals(Intent.ACTION_MAIN, ignoreCase = true)
+            || incoming.action.equals("android.service.quicksettings.action.QS_TILE_PREFERENCES", ignoreCase = true)
+        ) {
+            forceOpenConnectionScreen = true
+            connectionNavAttempts = 0
+            scheduleNavigateToConnectionScreen()
+        }
+        val data = incoming.data ?: return
         if (!data.scheme.equals("znet", ignoreCase = true)) return
         val host = data.host.orEmpty().lowercase()
         val path = data.path.orEmpty().lowercase()

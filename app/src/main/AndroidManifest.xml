@@ -44,7 +44,8 @@
             android:name=".ZNetVpnService"
             android:permission="android.permission.BIND_VPN_SERVICE"
             android:exported="false"
-            android:foregroundServiceType="specialUse">
+            android:foregroundServiceType="specialUse"
+            android:stopWithTask="false">
             <intent-filter>
                 <action android:name="android.net.VpnService" />
             </intent-filter>
@@ -55,7 +56,7 @@
         <service
             android:name=".VpnQuickTileService"
             android:label="@string/quick_tile_label"
-            android:icon="@mipmap/ic_launcher"
+            android:icon="@drawable/ic_qs_tile"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
             android:exported="true">
             <intent-filter>
