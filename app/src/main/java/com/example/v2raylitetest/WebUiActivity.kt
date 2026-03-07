@@ -328,6 +328,60 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
                 }
                 return Promise.resolve(parsed.data || {});
               }
+              function mergeBootstrapData(baseData, payload) {
+                var nextData = (baseData && typeof baseData === "object") ? baseData : {};
+                var payloadObj = (payload && typeof payload === "object") ? payload : {};
+                if (payloadObj.profile && typeof payloadObj.profile === "object") {
+                  var baseProfile = (nextData.profile && typeof nextData.profile === "object") ? nextData.profile : {};
+                  nextData.profile = Object.assign({}, baseProfile, payloadObj.profile);
+                }
+                if (typeof payloadObj.status === "string" && payloadObj.status.trim()) {
+                  nextData.profile = nextData.profile || {};
+                  nextData.profile.status = payloadObj.status.trim();
+                }
+                if (typeof payloadObj.subscriptionUrl === "string") {
+                  nextData.subscriptionUrl = payloadObj.subscriptionUrl;
+                }
+                if (typeof payloadObj.subscriptionUrlEncoded === "string") {
+                  nextData.subscriptionUrlEncoded = payloadObj.subscriptionUrlEncoded;
+                }
+                if (typeof payloadObj.operatorName === "string" && payloadObj.operatorName.trim()) {
+                  nextData.operator = payloadObj.operatorName.trim();
+                }
+                if (payloadObj.subscription && typeof payloadObj.subscription === "object") {
+                  nextData.subscription = Object.assign({}, nextData.subscription || {}, payloadObj.subscription);
+                }
+                if (Array.isArray(payloadObj.servers)) {
+                  nextData.servers = payloadObj.servers;
+                }
+                return nextData;
+              }
+              function bootstrapPageDataFromNative() {
+                var dataEl = document.getElementById("zvo-data");
+                if (!dataEl || !window.ZNetNative || typeof window.ZNetNative.request !== "function") {
+                  return;
+                }
+                var baseData = {};
+                try {
+                  baseData = JSON.parse(dataEl.textContent || "{}");
+                } catch (e) {
+                  baseData = {};
+                }
+                try {
+                  var req = JSON.stringify({ id: "doc_start_bootstrap", method: "subscription.get", params: {} });
+                  var raw = window.ZNetNative.request(req);
+                  var parsed = JSON.parse(raw || "{}");
+                  if (!parsed || parsed.ok !== true || !parsed.data || typeof parsed.data !== "object") {
+                    return;
+                  }
+                  var merged = mergeBootstrapData(baseData, parsed.data);
+                  dataEl.textContent = JSON.stringify(merged);
+                  window.__znetBootstrapData = merged;
+                } catch (e) {
+                  window.__znetBootstrapError = String(e && e.message ? e.message : e || "");
+                }
+              }
+              bootstrapPageDataFromNative();
               window.ZNetBridge = window.ZNetBridge || {};
               window.ZNetBridge.call = function (method, params) {
                 return callNative(String(method || ""), params || {});

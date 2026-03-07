@@ -220,11 +220,66 @@ class ZNetWebBridge(
 
         val meta = vpnFacade.getSubscriptionMetaJson()
         val cachedUserLogin = backendApi.getCachedUserLogin()
+        val cachedUserName = backendApi.getCachedUserName()
+        val cachedUserAvatarUrl = backendApi.getCachedUserAvatarUrl()
 
         val profileData = pickProfileObject(remote)
             ?: profile
+        val profileName = pickFirstString(
+            profileData.optString("name"),
+            profileData.optString("displayName"),
+            profileData.optString("display_name"),
+            profileData.optString("fullName"),
+            profileData.optString("full_name"),
+            remote?.optString("name"),
+            remote?.optString("displayName"),
+            remote?.optString("display_name"),
+            remote?.optJSONObject("data")?.optString("name"),
+            remote?.optJSONObject("data")?.optString("displayName"),
+            remote?.optJSONObject("data")?.optString("display_name"),
+            remote?.optJSONObject("payload")?.optString("name"),
+            remote?.optJSONObject("payload")?.optString("displayName"),
+            remote?.optJSONObject("payload")?.optString("display_name"),
+            cachedUserName,
+            profileData.optString("login"),
+            cachedUserLogin,
+            meta.optString("profileTitle"),
+        )
+        val avatarUrl = pickFirstString(
+            profileData.optString("avatarUrl"),
+            profileData.optString("avatar_url"),
+            profileData.optString("avatar"),
+            profileData.optString("photoUrl"),
+            profileData.optString("photo_url"),
+            profileData.optString("photo"),
+            remote?.optString("avatarUrl"),
+            remote?.optString("avatar_url"),
+            remote?.optString("avatar"),
+            remote?.optString("photoUrl"),
+            remote?.optString("photo_url"),
+            remote?.optString("photo"),
+            remote?.optJSONObject("data")?.optString("avatarUrl"),
+            remote?.optJSONObject("data")?.optString("avatar_url"),
+            remote?.optJSONObject("data")?.optString("avatar"),
+            remote?.optJSONObject("data")?.optString("photoUrl"),
+            remote?.optJSONObject("data")?.optString("photo_url"),
+            remote?.optJSONObject("data")?.optString("photo"),
+            remote?.optJSONObject("payload")?.optString("avatarUrl"),
+            remote?.optJSONObject("payload")?.optString("avatar_url"),
+            remote?.optJSONObject("payload")?.optString("avatar"),
+            remote?.optJSONObject("payload")?.optString("photoUrl"),
+            remote?.optJSONObject("payload")?.optString("photo_url"),
+            remote?.optJSONObject("payload")?.optString("photo"),
+            cachedUserAvatarUrl,
+        )
         if (profileData.optString("login").isBlank()) {
             profileData.put("login", pickFirstString(cachedUserLogin, meta.optString("profileTitle"), "user"))
+        }
+        if (profileName.isNotBlank()) {
+            profileData.put("name", profileName)
+        }
+        if (avatarUrl.isNotBlank()) {
+            profileData.put("avatarUrl", avatarUrl)
         }
         if (profileData.optString("status").isBlank()) {
             profileData.put("status", meta.optString("status"))

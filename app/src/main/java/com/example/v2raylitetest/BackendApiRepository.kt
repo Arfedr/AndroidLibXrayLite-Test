@@ -27,6 +27,13 @@ class BackendApiRepository(
         val paymentCreatePath: String,
     )
 
+    private data class UserLinkPayload(
+        val connLink: String,
+        val profileName: String,
+        val avatarUrl: String,
+        val status: String,
+    )
+
     fun endpoints(): Endpoints {
         return Endpoints(
             baseUrl = prefs.getString(KEY_BASE_URL, DEFAULT_BASE_URL).orEmpty().trimEnd('/'),
@@ -52,6 +59,20 @@ class BackendApiRepository(
         val userData = user.optJSONObject("data") ?: JSONObject()
         val userId = userData.optLong("user_id", -1L)
         val login = userData.optString("login").ifBlank { "anonymous" }
+        val displayName = pickFirstString(
+            userData.optString("name"),
+            userData.optString("display_name"),
+            userData.optString("full_name"),
+            prefs.getString(KEY_USER_NAME, ""),
+            login,
+        )
+        val avatarUrl = pickFirstString(
+            userData.optString("avatar"),
+            userData.optString("avatar_url"),
+            userData.optString("photo"),
+            userData.optString("photo_url"),
+            prefs.getString(KEY_USER_AVATAR_URL, ""),
+        )
         val vpnUuid = userData.optString("vpn_uuid")
 
         var connLink = pickFirstString(
@@ -60,8 +81,10 @@ class BackendApiRepository(
             userData.optString("subscription_url"),
         )
 
+        var linkPayload: UserLinkPayload? = null
         if (connLink.isBlank() && userId > 0L) {
-            connLink = fetchUserLinkById(userId)
+            linkPayload = fetchUserLinkPayloadById(userId)
+            connLink = linkPayload?.connLink.orEmpty()
         }
         if (connLink.isBlank() && vpnUuid.isNotBlank()) {
             connLink = "${DEFAULT_SUBSCRIPTION_LINK_PREFIX}${vpnUuid.trim()}"
@@ -72,9 +95,19 @@ class BackendApiRepository(
         }
 
         val status = pickFirstString(
+            linkPayload?.status,
             userData.optString("status"),
             prefs.getString(KEY_PROFILE_STATUS, "inactive")
         ).ifBlank { "inactive" }
+        val effectiveName = pickFirstString(
+            linkPayload?.profileName,
+            displayName,
+            login,
+        )
+        val effectiveAvatarUrl = pickFirstString(
+            linkPayload?.avatarUrl,
+            avatarUrl,
+        )
 
         return JSONObject()
             .put("ok", true)
@@ -82,26 +115,55 @@ class BackendApiRepository(
                 "profile",
                 JSONObject()
                     .put("login", login)
+                    .put("name", effectiveName)
+                    .put("avatarUrl", effectiveAvatarUrl)
                     .put("status", status)
             )
             .put("status", status)
             .put("operatorName", deviceOperator)
             .put("subscriptionUrl", connLink)
-            .put("data", JSONObject().put("profile", JSONObject().put("login", login).put("status", status)))
+            .put(
+                "data",
+                JSONObject().put(
+                    "profile",
+                    JSONObject()
+                        .put("login", login)
+                        .put("name", effectiveName)
+                        .put("avatarUrl", effectiveAvatarUrl)
+                        .put("status", status)
+                )
+            )
     }
 
     fun fetchProfileOrNull(): JSONObject? {
         val login = prefs.getString(KEY_USER_LOGIN, "").orEmpty()
+        val displayName = prefs.getString(KEY_USER_NAME, "").orEmpty()
+        val avatarUrl = prefs.getString(KEY_USER_AVATAR_URL, "").orEmpty()
         val status = prefs.getString(KEY_PROFILE_STATUS, "inactive").orEmpty().ifBlank { "inactive" }
         if (login.isBlank()) return null
         return JSONObject()
             .put("ok", true)
-            .put("profile", JSONObject().put("login", login).put("status", status))
+            .put(
+                "profile",
+                JSONObject()
+                    .put("login", login)
+                    .put("name", if (displayName.isBlank()) login else displayName)
+                    .put("avatarUrl", avatarUrl)
+                    .put("status", status)
+            )
             .put("status", status)
     }
 
     fun getCachedUserLogin(): String {
         return prefs.getString(KEY_USER_LOGIN, "").orEmpty().trim()
+    }
+
+    fun getCachedUserName(): String {
+        return prefs.getString(KEY_USER_NAME, "").orEmpty().trim()
+    }
+
+    fun getCachedUserAvatarUrl(): String {
+        return prefs.getString(KEY_USER_AVATAR_URL, "").orEmpty().trim()
     }
 
     fun createPaymentOrNull(plan: String, returnUrl: String, source: String): JSONObject? {
@@ -170,6 +232,20 @@ class BackendApiRepository(
         if (userId > 0L) prefs.edit().putLong(KEY_USER_ID, userId).apply()
         val login = data.optString("login")
         if (login.isNotBlank()) prefs.edit().putString(KEY_USER_LOGIN, login).apply()
+        val displayName = pickFirstString(
+            data.optString("name"),
+            data.optString("display_name"),
+            data.optString("full_name"),
+            login,
+        )
+        if (displayName.isNotBlank()) prefs.edit().putString(KEY_USER_NAME, displayName).apply()
+        val avatarUrl = pickFirstString(
+            data.optString("avatar"),
+            data.optString("avatar_url"),
+            data.optString("photo"),
+            data.optString("photo_url"),
+        )
+        if (avatarUrl.isNotBlank()) prefs.edit().putString(KEY_USER_AVATAR_URL, avatarUrl).apply()
         val vpnUuid = data.optString("vpn_uuid")
         if (vpnUuid.isNotBlank()) prefs.edit().putString(KEY_VPN_UUID, vpnUuid).apply()
         val status = data.optString("status")
@@ -178,24 +254,64 @@ class BackendApiRepository(
         return root
     }
 
-    private fun fetchUserLinkById(userId: Long): String {
+    private fun fetchUserLinkPayloadById(userId: Long): UserLinkPayload? {
         val ep = endpoints()
         val template = ep.usersLinkTemplate.trim()
-        if (template.isBlank()) return ""
+        if (template.isBlank()) return null
         val path = template
             .replace("{user_id}", userId.toString())
             .replace(":user_id", userId.toString())
         val url = buildUrl(ep.baseUrl, path)
-        if (url.isBlank()) return ""
+        if (url.isBlank()) return null
 
         val response = requestRaw(url = url, method = "GET", body = null, apiKey = apiKey())
-        val root = parseJsonObject(response?.text.orEmpty()) ?: return ""
-        if (!root.optBoolean("ok", false)) return ""
-        return pickFirstString(
+        val root = parseJsonObject(response?.text.orEmpty()) ?: return null
+        if (!root.optBoolean("ok", false)) return null
+        val connLink = pickFirstString(
             root.optJSONObject("data")?.optString("conn_link"),
             root.optJSONObject("data")?.optString("link"),
             root.optString("conn_link"),
             root.optString("link"),
+        )
+        if (connLink.isBlank()) return null
+
+        val data = root.optJSONObject("data")
+        val profile = data?.optJSONObject("profile")
+        val name = pickFirstString(
+            profile?.optString("name"),
+            profile?.optString("display_name"),
+            profile?.optString("displayName"),
+            data?.optString("name"),
+            data?.optString("display_name"),
+            data?.optString("displayName"),
+        )
+        val avatarUrl = pickFirstString(
+            profile?.optString("avatarUrl"),
+            profile?.optString("avatar_url"),
+            profile?.optString("avatar"),
+            profile?.optString("photoUrl"),
+            profile?.optString("photo_url"),
+            profile?.optString("photo"),
+            data?.optString("avatarUrl"),
+            data?.optString("avatar_url"),
+            data?.optString("avatar"),
+            data?.optString("photoUrl"),
+            data?.optString("photo_url"),
+            data?.optString("photo"),
+        )
+        val status = pickFirstString(
+            profile?.optString("status"),
+            data?.optString("status"),
+            root.optString("status"),
+        )
+        if (name.isNotBlank()) prefs.edit().putString(KEY_USER_NAME, name).apply()
+        if (avatarUrl.isNotBlank()) prefs.edit().putString(KEY_USER_AVATAR_URL, avatarUrl).apply()
+        if (status.isNotBlank()) prefs.edit().putString(KEY_PROFILE_STATUS, status).apply()
+        return UserLinkPayload(
+            connLink = connLink,
+            profileName = name,
+            avatarUrl = avatarUrl,
+            status = status,
         )
     }
 
@@ -314,6 +430,8 @@ class BackendApiRepository(
         private const val KEY_DEVICE_ID = "device_id"
         private const val KEY_USER_ID = "user_id"
         private const val KEY_USER_LOGIN = "user_login"
+        private const val KEY_USER_NAME = "user_name"
+        private const val KEY_USER_AVATAR_URL = "user_avatar_url"
         private const val KEY_VPN_UUID = "vpn_uuid"
         private const val KEY_PROFILE_STATUS = "profile_status"
 
@@ -325,12 +443,21 @@ class BackendApiRepository(
         private const val DEFAULT_MOBILE_API_KEY = "mob_a7f3c9e1b2d4f6a8e0c5b7d9f1a3e5c7"
 
         fun isPremiumStatus(status: String?): Boolean {
-            val value = status.orEmpty().trim().lowercase()
-            return value.contains("active")
-                || value.contains("paid")
-                || value.contains("trial")
-                || value.contains("ok")
-                || value.contains("success")
+            val tokens = status
+                .orEmpty()
+                .trim()
+                .lowercase()
+                .split(Regex("[^a-z0-9]+"))
+                .filter { it.isNotBlank() }
+            if (tokens.isEmpty()) return false
+            if (tokens.any { it == "inactive" || it == "expired" }) return false
+            return tokens.any { token ->
+                token == "active"
+                    || token == "paid"
+                    || token == "trial"
+                    || token == "ok"
+                    || token == "success"
+            }
         }
     }
 }
