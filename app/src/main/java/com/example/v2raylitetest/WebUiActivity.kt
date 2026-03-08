@@ -1,14 +1,22 @@
 package com.example.v2raylitetest
 
 import android.Manifest
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
+import android.animation.AnimatorSet
+import android.animation.ObjectAnimator
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.net.Uri
 import android.net.VpnService
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
+import android.view.View
+import android.view.ViewTreeObserver
+import android.view.animation.AccelerateDecelerateInterpolator
 import android.webkit.ConsoleMessage
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
@@ -17,6 +25,9 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.webkit.JavascriptInterface
+import android.widget.Button
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -27,6 +38,7 @@ import androidx.webkit.WebViewAssetLoader
 import com.example.v2raylitetest.settings.SettingsStore
 import com.example.v2raylitetest.vpn.VpnFacade
 import org.json.JSONObject
+import android.os.SystemClock
 import java.io.File
 import java.io.FileOutputStream
 import java.util.zip.ZipFile
@@ -39,6 +51,21 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
     private lateinit var backendApi: BackendApiRepository
     private lateinit var bridge: ZNetWebBridge
     private lateinit var assetLoader: WebViewAssetLoader
+    private lateinit var nativePreloader: View
+    private lateinit var nativePreloaderContent: View
+    private lateinit var nativePreloaderWhite: View
+    private lateinit var nativePreloaderBlue: View
+    private lateinit var nativePreloaderFallback: View
+    private lateinit var nativePreloaderFallbackText: TextView
+    private lateinit var nativePreloaderRetryButton: Button
+    private lateinit var nativePreloaderContinueButton: Button
+    private var nativePreloaderIntroAnimator: AnimatorSet? = null
+    private var nativePreloaderLoopAnimator: AnimatorSet? = null
+    private var nativePreloaderFallbackRunnable: Runnable? = null
+    @Volatile private var preloaderHideRequested = false
+    @Volatile private var preloaderHideInProgress = false
+    @Volatile private var appReadyReceived = false
+    @Volatile private var appReadyAtMs: Long = 0L
     @Volatile private var webAppFallbackUsed = false
     private lateinit var runtimeWebRoot: File
 
@@ -100,21 +127,40 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
                     else -> Log.d(TAG_BRIDGE, message)
                 }
             },
-            onEmitEvent = { event -> emitEvent(event) }
+            onEmitEvent = { event -> emitEvent(event) },
+            onAppReady = { payload ->
+                Log.d(TAG_WEBVIEW, "Native app-ready received: $payload")
+                runOnUiThread {
+                    appReadyReceived = true
+                    appReadyAtMs = SystemClock.uptimeMillis()
+                    requestHideNativePreloaderWhenStable()
+                }
+            },
+            onAppStartupError = { message ->
+                runOnUiThread {
+                    showNativePreloaderFallback(message)
+                }
+            }
         )
 
+        bindNativePreloaderViews()
+        showNativePreloader("startup")
         configureWebView(webView)
         webView.addJavascriptInterface(bridge, "ZNetNative")
+        webView.addJavascriptInterface(AndroidReadyBridge(), "AndroidBridge")
         installBridgeContractAtDocumentStart(webView)
         loadWebApp(webView)
         handleIncomingIntent(intent)
     }
 
     override fun onDestroy() {
+        cancelNativePreloaderAnimations()
+        clearNativePreloaderFallbackTimer()
         vpnFacade.release()
         webView.apply {
             stopLoading()
             removeJavascriptInterface("ZNetNative")
+            removeJavascriptInterface("AndroidBridge")
             destroy()
         }
         super.onDestroy()
@@ -161,6 +207,7 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
     }
 
     private fun configureWebView(target: WebView) {
+        target.setBackgroundColor(Color.BLACK)
         target.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
@@ -185,6 +232,10 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
         }
 
         target.webViewClient = object : WebViewClient() {
+            override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
+                super.onPageStarted(view, url, favicon)
+            }
+
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val shouldOverride = handleNavigation(request.url)
                 Log.d(TAG_WEBVIEW, "shouldOverrideUrlLoading(request) url=${request.url} override=$shouldOverride")
@@ -207,6 +258,11 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
                     TAG_WEBVIEW,
                     "onReceivedError code=${error.errorCode} desc=${error.description} url=${request.url}"
                 )
+                if (request.isForMainFrame) {
+                    showNativePreloaderFallback(
+                        "Loading failed (${error.errorCode}). Tap retry."
+                    )
+                }
                 maybeLoadWebAppFallback(view, request, error.errorCode, error.description?.toString())
                 super.onReceivedError(view, request, error)
             }
@@ -279,6 +335,7 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
     }
 
     private fun loadWebApp(view: WebView) {
+        appReadyReceived = false
         webAppFallbackUsed = false
         view.loadUrl(WEB_APP_URL)
     }
@@ -329,6 +386,26 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
         return """
             (function () {
               if (window.__znetBridgeReady) return;
+              function bindNativeReadyEventForwarder() {
+                if (window.__znetNativeReadyForwarderBound) return;
+                window.__znetNativeReadyForwarderBound = true;
+                function forwardReady(detail) {
+                  try {
+                    if (window.ZNetNative && typeof window.ZNetNative.onAppReady === "function") {
+                      var payload = detail && typeof detail === "object" ? detail : {};
+                      window.ZNetNative.onAppReady(JSON.stringify(payload));
+                    }
+                  } catch (e) {}
+                }
+                window.addEventListener("znet:app-ready", function (event) {
+                  var detail = event && event.detail && typeof event.detail === "object" ? event.detail : {};
+                  window.__znetAppReadyDetail = detail;
+                  forwardReady(detail);
+                }, { once: true });
+                if (window.__znetAppReadyDetail && typeof window.__znetAppReadyDetail === "object") {
+                  forwardReady(window.__znetAppReadyDetail);
+                }
+              }
               function callNative(method, params) {
                 if (!window.ZNetNative || typeof window.ZNetNative.request !== "function") {
                   return Promise.reject(new Error("native bridge unavailable"));
@@ -401,6 +478,7 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
               window.ZNetBridge.call = function (method, params) {
                 return callNative(String(method || ""), params || {});
               };
+              bindNativeReadyEventForwarder();
               window.ZNET_BRIDGE = window.ZNET_BRIDGE || {};
               window.ZNET_BRIDGE.call = window.ZNetBridge.call;
               window.ZNET_BRIDGE.vpn = {
@@ -440,6 +518,308 @@ class WebUiActivity : AppCompatActivity(), VpnFacade.Host {
               window.__znetBridgeReady = true;
             })();
         """.trimIndent()
+    }
+
+    private fun bindNativePreloaderViews() {
+        nativePreloader = findViewById(R.id.nativePreloader)
+        nativePreloaderContent = findViewById(R.id.nativePreloaderContent)
+        nativePreloaderWhite = findViewById(R.id.nativePreloaderWhite)
+        nativePreloaderBlue = findViewById(R.id.nativePreloaderBlue)
+        nativePreloaderFallback = findViewById(R.id.nativePreloaderFallback)
+        nativePreloaderFallbackText = findViewById(R.id.nativePreloaderFallbackText)
+        nativePreloaderRetryButton = findViewById(R.id.nativePreloaderRetryButton)
+        nativePreloaderContinueButton = findViewById(R.id.nativePreloaderContinueButton)
+
+        nativePreloaderRetryButton.setOnClickListener {
+            appReadyReceived = false
+            appReadyAtMs = 0L
+            preloaderHideRequested = false
+            preloaderHideInProgress = false
+            nativePreloaderFallback.visibility = View.GONE
+            showNativePreloader("retry")
+            loadWebApp(webView)
+        }
+        nativePreloaderContinueButton.setOnClickListener {
+            hideNativePreloader()
+        }
+    }
+
+    private fun showNativePreloader(reason: String) {
+        if (appReadyReceived && reason != "startup" && reason != "retry" && reason != "fallback") {
+            return
+        }
+        Log.d(TAG_WEBVIEW, "showNativePreloader reason=$reason")
+        if (nativePreloader.visibility != View.VISIBLE) {
+            nativePreloader.alpha = 1f
+            nativePreloader.visibility = View.VISIBLE
+        }
+        preloaderHideRequested = false
+        preloaderHideInProgress = false
+        nativePreloaderFallback.visibility = View.GONE
+        startNativePreloaderAnimation()
+        scheduleNativePreloaderFallback()
+    }
+
+    private fun requestHideNativePreloaderWhenStable() {
+        if (preloaderHideRequested || preloaderHideInProgress) return
+        preloaderHideRequested = true
+        if (nativePreloader.visibility != View.VISIBLE) {
+            preloaderHideRequested = false
+            return
+        }
+        if (!webView.isAttachedToWindow || webView.width <= 0 || webView.height <= 0) {
+            webView.postDelayed({ requestHideNativePreloaderWhenStable() }, 24L)
+            return
+        }
+        val observer = webView.viewTreeObserver
+        if (!observer.isAlive) {
+            webView.postDelayed({ requestHideNativePreloaderWhenStable() }, 24L)
+            return
+        }
+        val listener = object : ViewTreeObserver.OnPreDrawListener {
+            override fun onPreDraw(): Boolean {
+                if (webView.viewTreeObserver.isAlive) {
+                    webView.viewTreeObserver.removeOnPreDrawListener(this)
+                }
+                webView.postOnAnimation { verifyWebUiStableAndHide() }
+                return true
+            }
+        }
+        observer.addOnPreDrawListener(listener)
+    }
+
+    private fun verifyWebUiStableAndHide(retryLeft: Int = 12) {
+        if (nativePreloader.visibility != View.VISIBLE) {
+            preloaderHideRequested = false
+            return
+        }
+        val elapsedAfterReady = SystemClock.uptimeMillis() - appReadyAtMs
+        if (elapsedAfterReady < 220L) {
+            webView.postDelayed({ verifyWebUiStableAndHide(retryLeft) }, 40L)
+            return
+        }
+        probeWebViewUiReady { isReady ->
+            if (isReady) {
+                webView.postDelayed({ hideNativePreloader() }, 32L)
+            } else if (retryLeft > 0) {
+                webView.postDelayed({ verifyWebUiStableAndHide(retryLeft - 1) }, 90L)
+            } else {
+                hideNativePreloader()
+            }
+        }
+    }
+
+    private fun probeWebViewUiReady(onResult: (Boolean) -> Unit) {
+        val js = """
+            (function () {
+              try {
+                var rs = String(document.readyState || "");
+                var mv = document.querySelector(".mobile-view");
+                var topbar = document.getElementById("topbar");
+                var connect = document.querySelector("[data-connect-toggle], .connect-btn, [data-action='connect']");
+                var serverLabel = document.querySelector("[data-current-server], [data-server-name], .serverLabel, #currentServerName");
+                var bodyH = (document.body && document.body.getBoundingClientRect) ? document.body.getBoundingClientRect().height : 0;
+                var fontsReady = !document.fonts || document.fonts.status === "loaded";
+                var ok = (rs === "complete" || rs === "interactive")
+                  && !!mv && !!topbar && !!connect
+                  && bodyH > 300
+                  && fontsReady;
+                return JSON.stringify({ ok: !!ok, readyState: rs, bodyH: bodyH });
+              } catch (e) {
+                return JSON.stringify({ ok: false, error: String(e && e.message ? e.message : e || "") });
+              }
+            })();
+        """.trimIndent()
+        webView.evaluateJavascript(js) { raw ->
+            val parsed = runCatching {
+                val text = raw.orEmpty().trim().removePrefix("\"").removeSuffix("\"")
+                    .replace("\\\\", "\\").replace("\\\"", "\"")
+                JSONObject(text)
+            }.getOrNull()
+            onResult(parsed?.optBoolean("ok", false) == true)
+        }
+    }
+
+    private fun hideNativePreloader() {
+        if (preloaderHideInProgress) return
+        clearNativePreloaderFallbackTimer()
+        if (nativePreloader.visibility != View.VISIBLE) return
+        preloaderHideInProgress = true
+        preloaderHideRequested = false
+
+        cancelNativePreloaderAnimations()
+        nativePreloader.animate().cancel()
+        nativePreloader.animate()
+            .alpha(0f)
+            .setDuration(180L)
+            .setInterpolator(AccelerateDecelerateInterpolator())
+            .setListener(object : AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: Animator) {
+                    nativePreloader.visibility = View.GONE
+                    nativePreloader.alpha = 1f
+                    preloaderHideInProgress = false
+                    appReadyAtMs = 0L
+                    nativePreloader.animate().setListener(null)
+                }
+            })
+            .start()
+    }
+
+    private fun showNativePreloaderFallback(message: String) {
+        if (nativePreloader.visibility != View.VISIBLE) {
+            showNativePreloader("fallback")
+        }
+        nativePreloaderFallbackText.text = message
+        nativePreloaderFallback.visibility = View.VISIBLE
+    }
+
+    private fun scheduleNativePreloaderFallback() {
+        clearNativePreloaderFallbackTimer()
+        val task = Runnable {
+            if (!appReadyReceived) {
+                showNativePreloaderFallback("Loading takes longer than usual. Retry or continue.")
+            }
+        }
+        nativePreloaderFallbackRunnable = task
+        nativePreloader.postDelayed(task, 25_000L)
+    }
+
+    private fun clearNativePreloaderFallbackTimer() {
+        nativePreloaderFallbackRunnable?.let { nativePreloader.removeCallbacks(it) }
+        nativePreloaderFallbackRunnable = null
+    }
+
+    private fun cancelNativePreloaderAnimations() {
+        nativePreloaderIntroAnimator?.cancel()
+        nativePreloaderLoopAnimator?.cancel()
+        nativePreloaderIntroAnimator = null
+        nativePreloaderLoopAnimator = null
+        nativePreloaderWhite.alpha = 1f
+        nativePreloaderBlue.alpha = 1f
+        nativePreloaderBlue.scaleX = 1f
+        nativePreloaderBlue.scaleY = 1f
+        nativePreloaderBlue.translationX = 0f
+        nativePreloaderBlue.translationY = 0f
+    }
+
+    private fun startNativePreloaderAnimation() {
+        cancelNativePreloaderAnimations()
+        nativePreloaderWhite.alpha = 1f
+        nativePreloaderBlue.alpha = 1f
+        nativePreloaderBlue.post {
+            val containerWidth = nativePreloaderContent.width.toFloat().coerceAtLeast(1f)
+            val containerHeight = nativePreloaderContent.height.toFloat().coerceAtLeast(1f)
+            val initX = containerWidth * (43.19f / 63.07f)
+            val initY = containerHeight * (42.87f / 62.76f)
+            val initSizeW = containerWidth * (19.88f / 63.07f)
+            val initSizeH = containerHeight * (19.88f / 62.76f)
+
+            nativePreloaderBlue.layoutParams = nativePreloaderBlue.layoutParams.apply {
+                width = containerWidth.toInt().coerceAtLeast(1)
+                height = containerHeight.toInt().coerceAtLeast(1)
+            }
+            nativePreloaderBlue.requestLayout()
+
+            val initialScaleX = (initSizeW / containerWidth).coerceIn(0.01f, 1f)
+            val initialScaleY = (initSizeH / containerHeight).coerceIn(0.01f, 1f)
+
+            nativePreloaderBlue.pivotX = 0f
+            nativePreloaderBlue.pivotY = 0f
+            nativePreloaderBlue.scaleX = initialScaleX
+            nativePreloaderBlue.scaleY = initialScaleY
+            nativePreloaderBlue.translationX = initX
+            nativePreloaderBlue.translationY = initY
+
+            val whiteFade = ObjectAnimator.ofFloat(nativePreloaderWhite, View.ALPHA, 1f, 0f).apply {
+                duration = 600L
+                startDelay = 800L
+                interpolator = AccelerateDecelerateInterpolator()
+            }
+            val morphScaleX = ObjectAnimator.ofFloat(nativePreloaderBlue, View.SCALE_X, initialScaleX, 1f).apply {
+                duration = 800L
+                startDelay = 1100L
+                interpolator = AccelerateDecelerateInterpolator()
+            }
+            val morphScaleY = ObjectAnimator.ofFloat(nativePreloaderBlue, View.SCALE_Y, initialScaleY, 1f).apply {
+                duration = 800L
+                startDelay = 1100L
+                interpolator = AccelerateDecelerateInterpolator()
+            }
+            val morphX = ObjectAnimator.ofFloat(nativePreloaderBlue, View.TRANSLATION_X, initX, 0f).apply {
+                duration = 800L
+                startDelay = 1100L
+                interpolator = AccelerateDecelerateInterpolator()
+            }
+            val morphY = ObjectAnimator.ofFloat(nativePreloaderBlue, View.TRANSLATION_Y, initY, 0f).apply {
+                duration = 800L
+                startDelay = 1100L
+                interpolator = AccelerateDecelerateInterpolator()
+            }
+
+            nativePreloaderIntroAnimator = AnimatorSet().apply {
+                playTogether(whiteFade, morphScaleX, morphScaleY, morphX, morphY)
+                addListener(object : AnimatorListenerAdapter() {
+                    override fun onAnimationEnd(animation: Animator) {
+                        startNativePreloaderLoopAnimation()
+                    }
+                })
+                start()
+            }
+        }
+    }
+
+    private fun startNativePreloaderLoopAnimation() {
+        val height = nativePreloaderBlue.height.toFloat().coerceAtLeast(1f)
+        nativePreloaderBlue.pivotX = 0f
+        nativePreloaderBlue.pivotY = 0f
+        nativePreloaderBlue.translationY = 0f
+        nativePreloaderBlue.scaleY = 1f
+        runNativePreloaderLoopCycle(height)
+    }
+
+    private fun runNativePreloaderLoopCycle(height: Float) {
+        val collapseScale = ObjectAnimator.ofFloat(nativePreloaderBlue, View.SCALE_Y, 1f, 0f).apply {
+            duration = 700L
+            interpolator = AccelerateDecelerateInterpolator()
+        }
+        val collapseMove = ObjectAnimator.ofFloat(nativePreloaderBlue, View.TRANSLATION_Y, 0f, height).apply {
+            duration = 700L
+            interpolator = AccelerateDecelerateInterpolator()
+        }
+        val appearScale = ObjectAnimator.ofFloat(nativePreloaderBlue, View.SCALE_Y, 0f, 1f).apply {
+            duration = 700L
+            interpolator = AccelerateDecelerateInterpolator()
+        }
+        val appearMove = ObjectAnimator.ofFloat(nativePreloaderBlue, View.TRANSLATION_Y, height, 0f).apply {
+            duration = 700L
+            interpolator = AccelerateDecelerateInterpolator()
+        }
+        val collapse = AnimatorSet().apply { playTogether(collapseScale, collapseMove) }
+        val appear = AnimatorSet().apply { playTogether(appearScale, appearMove) }
+        nativePreloaderLoopAnimator = AnimatorSet().apply {
+            playSequentially(collapse, appear)
+            addListener(object : AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: Animator) {
+                    if (nativePreloader.visibility == View.VISIBLE && !preloaderHideInProgress) {
+                        runNativePreloaderLoopCycle(height)
+                    }
+                }
+            })
+            start()
+        }
+    }
+
+    private inner class AndroidReadyBridge {
+        @JavascriptInterface
+        fun appReady() {
+            runOnUiThread {
+                if (!appReadyReceived) {
+                    appReadyReceived = true
+                    appReadyAtMs = SystemClock.uptimeMillis()
+                    requestHideNativePreloaderWhenStable()
+                }
+            }
+        }
     }
 
     private fun handleNavigation(uri: Uri): Boolean {

@@ -17,7 +17,8 @@
 
         <activity
             android:name=".WebUiActivity"
-            android:exported="true">
+            android:exported="true"
+            android:theme="@style/Theme.V2rayLiteTest.Launcher">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

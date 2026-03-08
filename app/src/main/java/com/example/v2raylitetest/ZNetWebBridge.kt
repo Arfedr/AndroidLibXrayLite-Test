@@ -21,7 +21,24 @@ class ZNetWebBridge(
     private val onToast: (String) -> Unit,
     private val onBridgeLog: (level: String, message: String) -> Unit,
     private val onEmitEvent: (JSONObject) -> Unit,
+    private val onAppReady: (JSONObject) -> Unit = {},
+    private val onAppStartupError: (String) -> Unit = {},
 ) {
+
+    @JavascriptInterface
+    fun onAppReady(json: String?) {
+        val payload = runCatching {
+            if (json.isNullOrBlank()) JSONObject() else JSONObject(json)
+        }.getOrDefault(JSONObject())
+        onAppReady(payload)
+    }
+
+    @JavascriptInterface
+    fun onAppStartupError(message: String?) {
+        val safeMessage = message.orEmpty().trim().ifBlank { "Application startup failed" }
+        onBridgeLog("e", "onAppStartupError: $safeMessage")
+        onAppStartupError(safeMessage)
+    }
 
     @JavascriptInterface
     fun request(json: String): String {
